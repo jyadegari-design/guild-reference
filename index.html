@@ -321,10 +321,18 @@
     <a class="nav-item" onclick="showPage('pgmfees')">Program Fees & Span</a>
     <a class="nav-item" onclick="showPage('residuals')">SVOD Residuals</a>
     <a class="nav-item" onclick="showPage('hp')">Health & Pension</a>
+    <div class="nav-section">Residuals</div>
+    <a class="nav-item" onclick="showPage('residuals-tv')">TV &amp; Network</a>
+    <a class="nav-item" onclick="showPage('residuals-svod')">HBSVOD</a>
+    <a class="nav-item" onclick="showPage('residuals-cable')">Basic Cable</a>
     <div class="nav-section">Rules & Provisions</div>
+    <a class="nav-item" onclick="showPage('overview')">Agreement Overview</a>
     <a class="nav-item" onclick="showPage('ai')">Artificial Intelligence</a>
     <a class="nav-item" onclick="showPage('credits')">Credits</a>
+    <a class="nav-item" onclick="showPage('separated')">Separated Rights</a>
     <a class="nav-item" onclick="showPage('ifcome')">If/Come Deals</a>
+    <a class="nav-item" onclick="showPage('pilots')">Pilots</a>
+    <a class="nav-item" onclick="showPage('payment')">Payment Procedures</a>
   </nav>
 
   <main class="main" id="main-content">
@@ -434,6 +442,56 @@
       <div class="page-title">If/Come Pilot Deals</div>
       <div class="page-subtitle" id="ifcome-subtitle">Loading…</div>
       <div id="ifcome-content">Loading…</div>
+    </div>
+
+
+    <!-- OVERVIEW PAGE -->
+    <div class="page" id="page-overview">
+      <div class="page-title">2026 MBA — Agreement Overview</div>
+      <div class="page-subtitle" id="overview-subtitle">Loading…</div>
+      <div id="overview-content">Loading…</div>
+    </div>
+
+    <!-- TV RESIDUALS PAGE -->
+    <div class="page" id="page-residuals-tv">
+      <div class="page-title">TV & Network Residuals</div>
+      <div class="page-subtitle">Fixed and revenue-based residual formulas for programs made for network, syndication, basic cable, and pay television.</div>
+      <div id="residuals-tv-content">Loading…</div>
+    </div>
+
+    <!-- SVOD RESIDUALS PAGE -->
+    <div class="page" id="page-residuals-svod">
+      <div class="page-title">High Budget SVOD Residuals</div>
+      <div class="page-subtitle">The HBSVOD residual formula: Residual Base × Subscriber Factor × Exhibition Year Percentage. Initial comp covers 90 days worldwide.</div>
+      <div id="residuals-svod-content">Loading…</div>
+    </div>
+
+    <!-- CABLE RESIDUALS PAGE -->
+    <div class="page" id="page-residuals-cable">
+      <div class="page-title">Basic Cable Residuals</div>
+      <div class="page-subtitle">The Sanchez Formula governs reruns on basic cable. The Hitchcock Formula applies to reuse fees when programs cross into cable from other markets.</div>
+      <div id="residuals-cable-content">Loading…</div>
+    </div>
+
+    <!-- SEPARATED RIGHTS PAGE -->
+    <div class="page" id="page-separated">
+      <div class="page-title">Television Separated Rights</div>
+      <div class="page-subtitle">Separated rights give the credited writer continuing rights in original literary material. They are determined by WGA credit process and cannot be negotiated away in an individual contract.</div>
+      <div id="separated-content">Loading…</div>
+    </div>
+
+    <!-- PILOTS PAGE -->
+    <div class="page" id="page-pilots">
+      <div class="page-title">Pilot Rules</div>
+      <div class="page-subtitle">Pilots have specific rules that differ from regular episode scripts across all platforms.</div>
+      <div id="pilots-content">Loading…</div>
+    </div>
+
+    <!-- PAYMENT PROCEDURES PAGE -->
+    <div class="page" id="page-payment">
+      <div class="page-title">Payment Procedures & Key Obligations</div>
+      <div class="page-subtitle">Mandatory payment rules that apply regardless of individual contract terms.</div>
+      <div id="payment-content">Loading…</div>
     </div>
 
   </main>
@@ -1227,7 +1285,642 @@ const EMBEDDED_RULES = {
     },
     "note": "Annual funding increased from $250,000 to $275,000 starting May 2, 2027. Supports WGAW and WGAE programs. Program provides training to episodic writers also employed in additional capacities (hyphenates) to develop showrunner/EP skill sets."
   }
+,
+
+  "residuals": {
+    "label": "Residuals \u2014 Complete Reference",
+    "source": "WGA Residuals Survival Guide (December 2025) + 2026 MBA MOA",
+    "note": "Residuals are paid only to credited writers. All fixed residuals are based on a 'residual base' set at time of writing.",
+    "who_receives": {
+      "label": "Who Receives Residuals (by credit type)",
+      "dramatic_tv_and_new_media": [
+        {
+          "credit": "Written by",
+          "pct": "100%"
+        },
+        {
+          "credit": "Story by",
+          "pct": "25%"
+        },
+        {
+          "credit": "Television Story by",
+          "pct": "25%"
+        },
+        {
+          "credit": "Teleplay by",
+          "pct": "75%"
+        },
+        {
+          "credit": "Adaptation by",
+          "pct": "10%"
+        },
+        {
+          "credit": "Created by",
+          "pct": "see Creator Payments"
+        }
+      ],
+      "note_2026": "NEW 2026: A writer accorded sole 'Teleplay by' or 'Written for Television by' credit \u2014 where no other writer receives 'Story by' or 'Television Story by' credit \u2014 receives 100% of the story AND teleplay residual (up 44\u201354%)."
+    },
+    "network_prime_time": {
+      "label": "Network Prime Time Reruns",
+      "article": "Article 15.B.1.b.(2)(a)",
+      "formula": "Fixed \u2014 100% of residual base per run, every run, in perpetuity",
+      "due": "30 days from air date",
+      "note": "Network prime time is 8pm\u201311pm Mon\u2013Sat, 7pm\u201311pm Sunday on ABC, CBS, NBC, Fox. Initial broadcast is covered by initial compensation.",
+      "promotional_launch": "Season 1 only: Company may designate up to 3 episodes (max 25% of total order) to rerun once within 2 months of initial exhibition without triggering a residual.",
+      "example": "Half-hour episode of The Simpsons rerunning on FOX: residual = $13,781 (100% of NPT 30-min residual base, 2023 MBA)."
+    },
+    "network_non_prime_time": {
+      "label": "Network Non-Prime Time Reruns",
+      "article": "Article 15.B.1.b.(2)(b)",
+      "formula": "Declining percentage of residual base. Due 30 days from air.",
+      "schedule": [
+        {
+          "run": "2nd run",
+          "pct": "50%"
+        },
+        {
+          "run": "3rd run",
+          "pct": "40%"
+        },
+        {
+          "run": "4th\u20136th run",
+          "pct": "25% each"
+        },
+        {
+          "run": "7th\u201310th run",
+          "pct": "15% each"
+        },
+        {
+          "run": "11th\u201312th run",
+          "pct": "10% each"
+        },
+        {
+          "run": "13th+ run",
+          "pct": "5% each"
+        }
+      ]
+    },
+    "syndication_reruns": {
+      "label": "Syndication Reruns",
+      "note": "Programs made for free TV that is not ABC/CBS/NBC/Fox (e.g. CW, ION). Also applies to network programs reused in syndication.",
+      "formula": "Declining percentage of residual base. Due 30 days from air.",
+      "schedule": [
+        {
+          "run": "2nd run",
+          "pct": "40%"
+        },
+        {
+          "run": "3rd run",
+          "pct": "30%"
+        },
+        {
+          "run": "4th\u20136th run",
+          "pct": "25% each"
+        },
+        {
+          "run": "7th\u201310th run",
+          "pct": "15% each"
+        },
+        {
+          "run": "11th\u201312th run",
+          "pct": "10% each"
+        },
+        {
+          "run": "13th+ run",
+          "pct": "5% each"
+        }
+      ]
+    },
+    "basic_cable_sanchez": {
+      "label": "Basic Cable \u2014 Sanchez Formula",
+      "article": "Article 15.B.16.",
+      "applies_to": "Programs made for basic cable reused on basic cable",
+      "due": "120 days after air date. Runs 2\u20135 paid together on 2nd run, even if runs 3\u20135 never occur.",
+      "schedule": [
+        {
+          "run": "2nd\u20135th run",
+          "pct": "50% (paid together on 2nd run)"
+        },
+        {
+          "run": "6th run",
+          "pct": "6%"
+        },
+        {
+          "run": "7th run",
+          "pct": "4%"
+        },
+        {
+          "run": "8th run",
+          "pct": "4%"
+        },
+        {
+          "run": "9th run",
+          "pct": "3.5%"
+        },
+        {
+          "run": "10th run",
+          "pct": "3.5%"
+        },
+        {
+          "run": "11th run",
+          "pct": "3%"
+        },
+        {
+          "run": "12th run",
+          "pct": "2.5%"
+        },
+        {
+          "run": "13th+ run",
+          "pct": "1.5% each"
+        }
+      ],
+      "example": "Half-hour Disney Channel episode, 2nd run: $17,337 \u00d7 50% = $8,668. Covers runs 2\u20135. Due 120 days after 2nd run.",
+      "hitchcock": {
+        "label": "Hitchcock Formula \u2014 Basic Cable Reuse Fee",
+        "applies_to": "Fee paid when a program is exhibited on basic cable in a market other than where originally produced",
+        "formula": "120% of the difference between applicable NPT minimum and OTNPT minimum (dramatic). 25% to story writer(s), 75% to teleplay writer(s). Sole 'Teleplay by' / 'Written for Television by' writer (no Story credit) gets 100%.",
+        "other": "Non-dramatic programs: 84% of applicable minimum."
+      }
+    },
+    "pay_television": {
+      "label": "Pay Television (HBO, Showtime, Starz)",
+      "article": "Appendix B",
+      "formula": "Fixed annual payment per exhibition year. NOT per-run.",
+      "exhibition_year": "First 10 exhibition days = Year 1 (covered by initial comp). 11th exhibition day triggers Year 2 residual. Each subsequent 12-month period = one exhibition year.",
+      "due": "120 days after first exhibition day of Year 2. All subsequent years due annually on same date.",
+      "ott_note": "Reuse on OTT of a pay TV service (MAX, Paramount+ with Showtime) = pay TV reuse. Each day available on OTT = one exhibition day.",
+      "example_1hr": "1-hour episode of The Penguin (HBO/MAX), contracted 5/2/24\u20135/1/25: Years 2\u20134 = $9,577 each. Year 5+ = $1,324.",
+      "example_half": "Half-hour episode of Hacks, contracted 9/25/23\u20135/1/24: Years 2\u20134 = $5,391 each. Year 5+ = $972."
+    },
+    "cross_market_reuse": {
+      "label": "Cross-Market Reuse Rates",
+      "note": "Revenue-based residuals due 60 days after end of quarter in which accountable receipts are received. Late payment: 1.5%/month.",
+      "rates": [
+        {
+          "market": "SVOD reuse",
+          "rate": "1.2% of accountable receipts"
+        },
+        {
+          "market": "AVOD reuse",
+          "rate": "5.5% of residual base for two 26-week periods, then 2% of receipts"
+        },
+        {
+          "market": "Basic cable reuse (from network/syndication)",
+          "rate": "1.2% of accountable receipts"
+        },
+        {
+          "market": "Syndication reuse",
+          "rate": "2% of accountable receipts"
+        },
+        {
+          "market": "Diginet reuse",
+          "rate": "2% of accountable receipts (program must be out of production)"
+        },
+        {
+          "market": "Pay TV reuse",
+          "rate": "1.2% of accountable receipts"
+        },
+        {
+          "market": "Foreign free TV",
+          "rate": "15%/10%/10% of applicable minimum in 3 installments (triggered by gross receipts thresholds), then 1.2% over threshold"
+        },
+        {
+          "market": "DVD",
+          "rate": "1.5% up to first $1M, 1.8% thereafter"
+        },
+        {
+          "market": "EST (download to own)",
+          "rate": "20% of 1.8% for first 100K units, 20% of 3.5% thereafter"
+        },
+        {
+          "market": "Theatrical (limited)",
+          "rate": "3% of accountable receipts for up to 8 days with admission charge"
+        }
+      ]
+    },
+    "hbsvod_domestic": {
+      "label": "HBSVOD Domestic Residual Formula",
+      "article": "Sideletter on New Media, Para. 4.e.",
+      "formula": "Residual Base \u00d7 Subscriber Factor \u00d7 Exhibition Year Percentage",
+      "initial_comp_window": "Initial comp covers 90 days of streaming worldwide. Residuals begin after that.",
+      "due": "60 days after end of quarter in which 91st day of streaming falls. Sets annual due date for all subsequent years.",
+      "residual_bases_2023": {
+        "label": "Residual Bases \u2014 2023 MBA (contracts thru 5/1/27 under 2026 MBA)",
+        "note": "2026 MBA carries forward same bases for Year 1. +2.5% for programs written on/after 5/2/27. +2.5% again on/after 5/2/29.",
+        "bases": [
+          {
+            "length": "20\u201335 min",
+            "story": 6691,
+            "teleplay": 10866,
+            "story_teleplay": 16724
+          },
+          {
+            "length": "36\u201365 min",
+            "story": 12159,
+            "teleplay": 21058,
+            "story_teleplay": 30398
+          },
+          {
+            "length": "66\u201395 min",
+            "story": 18273,
+            "teleplay": 32391,
+            "story_teleplay": 45684
+          },
+          {
+            "length": "96+ min (standard)",
+            "story": 23946,
+            "teleplay": 42961,
+            "story_teleplay": 59867
+          },
+          {
+            "length": "96+ min, \u2265$30M budget",
+            "story": 30000,
+            "teleplay": 53823,
+            "story_teleplay": 75000
+          }
+        ]
+      },
+      "residual_bases_2027": {
+        "label": "Residual Bases \u2014 2026 MBA Y2 (+2.5%, written 5/2/27\u20135/1/29)",
+        "bases": [
+          {
+            "length": "20\u201335 min",
+            "story": 6858,
+            "teleplay": 11138,
+            "story_teleplay": 17142
+          },
+          {
+            "length": "36\u201365 min",
+            "story": 12463,
+            "teleplay": 21584,
+            "story_teleplay": 31158
+          },
+          {
+            "length": "66\u201395 min",
+            "story": 18730,
+            "teleplay": 33201,
+            "story_teleplay": 46826
+          },
+          {
+            "length": "96+ min (standard)",
+            "story": 24545,
+            "teleplay": 44035,
+            "story_teleplay": 61364
+          },
+          {
+            "length": "96+ min, \u2265$30M budget",
+            "story": 30750,
+            "teleplay": 55169,
+            "story_teleplay": 76875
+          }
+        ]
+      },
+      "residual_bases_2029": {
+        "label": "Residual Bases \u2014 2026 MBA Y4 (+2.5%, written 5/2/29\u20135/1/30)",
+        "bases": [
+          {
+            "length": "20\u201335 min",
+            "story": 7029,
+            "teleplay": 11416,
+            "story_teleplay": 17571
+          },
+          {
+            "length": "36\u201365 min",
+            "story": 12775,
+            "teleplay": 22124,
+            "story_teleplay": 31937
+          },
+          {
+            "length": "66\u201395 min",
+            "story": 19198,
+            "teleplay": 34031,
+            "story_teleplay": 47997
+          },
+          {
+            "length": "96+ min (standard)",
+            "story": 25159,
+            "teleplay": 45136,
+            "story_teleplay": 62898
+          },
+          {
+            "length": "96+ min, \u2265$30M budget",
+            "story": 31519,
+            "teleplay": 56548,
+            "story_teleplay": 78797
+          }
+        ]
+      },
+      "domestic_subscriber_factors": {
+        "label": "Domestic Subscriber Tiers \u2014 2023 MBA",
+        "note": "Tier at time of writing applies in perpetuity. WGA reevaluates each July 1.",
+        "tiers": [
+          {
+            "tier": "Tier 3",
+            "subscribers": "Fewer than 20M",
+            "factor": "65%",
+            "platforms": "Apple TV+, smaller platforms"
+          },
+          {
+            "tier": "Tier 4",
+            "subscribers": "20M to 45M",
+            "factor": "100%",
+            "platforms": "Paramount+, Peacock"
+          },
+          {
+            "tier": "Tier 5",
+            "subscribers": "More than 45M",
+            "factor": "150%",
+            "platforms": "Netflix, Amazon, Disney+, Hulu"
+          }
+        ]
+      },
+      "exhibition_year_percentages": {
+        "label": "Exhibition Year Percentages \u2014 2023 MBA",
+        "schedule": [
+          {
+            "year": "Year 1",
+            "pct": "45%"
+          },
+          {
+            "year": "Year 2",
+            "pct": "40%"
+          },
+          {
+            "year": "Year 3",
+            "pct": "35%"
+          },
+          {
+            "year": "Year 4",
+            "pct": "25%"
+          },
+          {
+            "year": "Year 5",
+            "pct": "20%"
+          },
+          {
+            "year": "Year 6",
+            "pct": "15%"
+          },
+          {
+            "year": "Years 7\u20139",
+            "pct": "10% each"
+          },
+          {
+            "year": "Years 10\u201312",
+            "pct": "5% each"
+          },
+          {
+            "year": "Year 13+",
+            "pct": "1.5% each"
+          }
+        ]
+      },
+      "worked_example": "Netflix 1-hour episode, Written by credit: Base=$30,398. Factor=150% (>45M subs). Y1%=45%. Domestic = $30,398 \u00d7 150% \u00d7 45% = $20,519. Foreign Y1 (2026 MBA Tier 4 95%): $30,398 \u00d7 95% \u00d7 45% = $12,995."
+    },
+    "hbsvod_foreign": {
+      "label": "HBSVOD Foreign Subscriber Tiers",
+      "formula": "Residual Base \u00d7 Foreign Subscriber Factor \u00d7 Exhibition Year %",
+      "note": "Only for globally operating SVOD services. Foreign-only SVOD = 1.2% of receipts instead.",
+      "tiers_2026": [
+        {
+          "tier": 1,
+          "foreign_subscribers": "Fewer than 20M",
+          "factor": "47%",
+          "platforms": "Apple TV+, smaller platforms"
+        },
+        {
+          "tier": 2,
+          "foreign_subscribers": "20M to 45M",
+          "factor": "60%",
+          "platforms": "Paramount+"
+        },
+        {
+          "tier": 3,
+          "foreign_subscribers": "More than 45M, fewer than 75M",
+          "factor": "75%",
+          "platforms": "Peacock (where applicable)"
+        },
+        {
+          "tier": 4,
+          "foreign_subscribers": "75M or more",
+          "factor": "95% (was 90% under 2023 MBA)",
+          "flag": "changed",
+          "platforms": "Netflix, Amazon, Disney+, Hulu (intl)"
+        }
+      ],
+      "tier4_grandfathering": "Tier 4 at 95% does not apply to programs for which literary material was written prior to May 2, 2026. Those programs retain 90%.",
+      "peacock_note": "HBO Max pays 1.2% of relevant license fees outside the US instead of fixed HBSVOD residual. Peacock is domestic-only."
+    },
+    "performance_metric_bonus": {
+      "label": "Performance-Metric Bonus",
+      "trigger": "20% or more of a service's US subscribers view the program within first 90 days of release",
+      "pre_jan_2027": "50% of applicable fixed residual (domestic + foreign)",
+      "jan_2027_plus": "75% of applicable fixed residual (domestic + foreign)",
+      "flag": "changed",
+      "flag_label": "50% \u2192 75% for Jan 2027+ releases",
+      "due": "60 days after end of quarter in which 90-day measuring period is complete",
+      "example": "Netflix 1-hour, Y1, post-Jan 2027: $20,519 + $12,995 = $33,514 total residual. Bonus = $33,514 \u00d7 75% = $25,136."
+    },
+    "grandfathering": {
+      "label": "HBSVOD Grandfathering",
+      "note": "HBSVOD residual formula is NOT solely determined by writer contract date. Series may be grandfathered to older MBA formula. Any new season with first episode principal photography starting on/after July 1, 2021 uses current MBA formula. Exception: series grandfathered to 2014 MBA (e.g. Stranger Things) continue under 2014 formula. Contact Guild Contracts to verify grandfathering status of a specific series."
+    },
+    "late_payment": {
+      "label": "Late Payment",
+      "rate": "1.5% per month (18% per year)",
+      "accrual": "From date of delinquency (or 7 days after written notice from Guild) until Guild receives payment in full"
+    }
+  },
+  "separated_rights_tv": {
+    "label": "Television Separated Rights",
+    "article": "Article 16.B.",
+    "note": "Separated rights give the credited writer continuing rights in original literary material. Cannot be negotiated away in an individual contract \u2014 determined by WGA credit process.",
+    "who_qualifies": {
+      "tv_movie_mow": "Writer who receives 'Story by' or 'Written by' credit (and in certain circumstances 'Television Story by') on a TV movie.",
+      "episodic_series": "Writer who receives 'Created by' credit on the series, as determined by the WGA.",
+      "based_on_source": "Generally NO separated rights if series or film is based on source material (a book, play, etc.). Exceptions: factual source material, or writer created a substantially new and different story."
+    },
+    "television_rights": {
+      "label": "Television Rights",
+      "exclusivity_period": "4 years from delivery of original writer's material. May be reduced to 30 months for programs 60 min or less, or topical material, if not in active development at 30-month mark.",
+      "after_exclusivity": "Writer and Company share non-exclusive right to produce. Writer may buy back Company's non-exclusive right by repaying what writer was paid.",
+      "series_rights": "If original pilot/MOW broadcast within 3 years of delivery, series exclusivity extends to 3 years from broadcast date.",
+      "series_produced": "If Company produces series in time: Company owns series rights. Writer entitled to sequel payments for each episode plus residuals on those payments.",
+      "series_not_produced": "If Company fails to produce series in time: SERIES RIGHTS REVERT EXCLUSIVELY to writer. Writer may sell to another company with no payment to original company.",
+      "second_pilot": "Company may produce a second pilot during exclusivity. Must pay writer not less than first pilot compensation, no less than current minimum."
+    },
+    "reserved_rights": {
+      "label": "Reserved Rights (Writer Retains)",
+      "rights": [
+        "Publication rights (subject to Company's right of novelization for marketing)",
+        "Dramatic stage rights (writer may produce stage version 2 years after general release if Company hasn't exploited; or 5 years after contract if not produced)",
+        "Theatrical motion picture rights (Company may acquire but must negotiate separately)",
+        "Merchandising rights (Company may acquire but must negotiate separately)"
+      ]
+    },
+    "created_by_credit": {
+      "label": "'Created by' Credit \u2014 Series",
+      "note": "Qualifying credit for TV separated rights on an episodic series. Determined by WGA, not contract.",
+      "qualification": "Writer(s) who wrote the pilot or original presentation and originated the series concept. Must be original material \u2014 not based on pre-existing source.",
+      "creator_payments": "Creator receives sequel payment for each episode produced (minimum set by MBA) plus residuals on those payments for each rerun.",
+      "spinoffs": "If a character created by the original writer appears in a spin-off, the original creator is entitled to a new character spin-off payment."
+    },
+    "developed_by_credit": {
+      "label": "'Developed by' Credit",
+      "note": "Accorded when a writer adapts pre-existing material (e.g. a foreign format, a book) into a US series. Writer receives certain protections but not full separated rights. Writer entitled to payments when series is produced."
+    }
+  },
+  "payment_procedures": {
+    "label": "Payment Procedures & Key Obligations",
+    "article": "Article 13.B.7.f. / 13.B.9.",
+    "note": "These are mandatory rules regardless of individual contract terms.",
+    "delivery_payment": {
+      "label": "Payment Upon Delivery",
+      "rule": "Company must make best efforts to pay within 48 hours of delivery, but no more than 7 days after delivery.",
+      "not_contingent": "Payment is NOT contingent upon Company's acceptance or approval, nor upon any contingency such as financing.",
+      "late_interest": "1.5%/month (18%/year) for late payment"
+    },
+    "installment_schedule": {
+      "label": "TV Script Installment Schedule",
+      "story": "30% of agreed compensation on story commencement",
+      "first_draft": "Difference between story payment and 90% of minimum (or 40% of agreed comp, whichever is greater)",
+      "final_draft": "Balance on delivery of final draft"
+    },
+    "commencement_payment": {
+      "label": "Pilot Commencement Payment",
+      "rule": "On pilots only (and one-time programs 90+ min): 10% of first installment paid as advance upon commencement."
+    },
+    "deal_memo_timing": {
+      "label": "Contract / Deal Memo Timing",
+      "rule": "Company must deliver contract or deal memo within 10\u201312 business days after agreement on major deal points."
+    },
+    "conditions_precedent": {
+      "label": "Conditions Precedent",
+      "rule": "Writer must be notified of ALL conditions Company contends must be met prior to commencement \u2014 e.g., securing rights in underlying property, producer's contract. Must be disclosed at time of employment."
+    },
+    "teams": {
+      "label": "Team Writing Rules",
+      "two_writer": "Bona fide team of 2 (agreed before employment) may split one minimum equally.",
+      "three_writer": "Team of 3: no less than 200% of minimum (150% for 3 TV production executives under Article 14). No individual receives less than 1/3 of increased minimum.",
+      "hp": "Each team member receives H&P contributions up to 100% of applicable ceiling as if sole writer. Weekly employment: each member receives contributions on no less than full weekly minimum.",
+      "no_aggregate": "Teams not permitted under aggregate formulas in Appendix A."
+    },
+    "options_tv": {
+      "label": "Options on Literary Material (Television)",
+      "rule": "5% of minimum for initial period up to 180 days. 10% of minimum for each additional period up to 180 days.",
+      "professional_writer": "A professional writer is one who has: received 13 weeks employment as TV/theatrical writer; received credit as a writer; received credit for a professionally produced play; or published a novel. Writers may negotiate to be treated as professional writers."
+    }
+  },
+  "pilots": {
+    "label": "Pilot Rules",
+    "article": "Article 13.B.7.r.",
+    "note": "Pilots have specific rules across all platforms.",
+    "minimum_compensation": {
+      "label": "Pilot Minimum Compensation",
+      "rule": "150% of the applicable story/teleplay/S&T minimum for the relevant platform and episode length.",
+      "svod_note": "For SVOD, a pilot 96+ minutes: 150% of the non-episodic minimum (not episodic)."
+    },
+    "backup_scripts": {
+      "label": "Back-Up Scripts",
+      "rule": "115% of applicable story/teleplay/S&T minimum.",
+      "definition": "A second pilot script written as an alternative to the primary pilot."
+    },
+    "commencement_payment": "10% of first installment paid as advance upon commencement (pilots only, and one-time programs 90+ min).",
+    "separated_rights_note": "The pilot writer who receives 'Created by' credit acquires TV separated rights, including creator sequel payments for every episode of any series produced based on the pilot.",
+    "if_come_2026": {
+      "flag": "new",
+      "flag_label": "New Jan 1, 2027",
+      "rule": "If/come pilot deals are non-exclusive and Company is in 'no position' until 10% commencement payment made or pilot purchased. Effective for contracts entered into on or after January 1, 2027."
+    }
+  },
+  "agreement_overview": {
+    "label": "2026 MBA \u2014 Agreement Overview",
+    "term": "May 2, 2026 through May 1, 2030 (four-year term)",
+    "effective": "May 2, 2026 (ratified April 24, 2026 \u2014 90.38% in favor)",
+    "parties": "WGA West and WGA East vs. AMPTP and the Networks (ABC, CBS, NBC)",
+    "structure": "The 2026 MBA amends the 2023 MBA \u2014 it does not replace it. All 2023 provisions remain in effect unless specifically modified.",
+    "prior_agreement": "2023 WGA MBA (September 25, 2023 \u2013 May 1, 2026)",
+    "what_changed": [
+      {
+        "category": "Minimums",
+        "change": "1.5% Year 1, 3% Years 2\u20134 (compounded). Years 3\u20134 subject to pension diversion (may reduce to 2.5%)."
+      },
+      {
+        "category": "Health Fund Rate",
+        "change": "13% \u2192 16.25% immediately (May 2, 2026), then 16.75% in Year 2. Largest single-deal increase in Health Fund history.",
+        "flag": "changed"
+      },
+      {
+        "category": "Health Fund Caps",
+        "change": "Major increases across screen, pilots, and overall deals. Screen cap: $250K \u2192 $325K \u2192 $375K \u2192 $400K.",
+        "flag": "changed"
+      },
+      {
+        "category": "Format Fee",
+        "change": "42% reset: $14,118 \u2192 $20,000 in Year 1. Then escalates with minimums.",
+        "flag": "changed"
+      },
+      {
+        "category": "Page-One Rewrite",
+        "change": "NEW minimum: $57,500 (high budget) / $31,500 (low budget). Contract must specifically state 'page-one rewrite.'",
+        "flag": "new"
+      },
+      {
+        "category": "Guaranteed Second Step",
+        "change": "Threshold raised from 200% to 225% of applicable minimum.",
+        "flag": "changed"
+      },
+      {
+        "category": "If/Come Deals",
+        "change": "NEW (Jan 1, 2027): non-exclusive, no position until 10% payment made.",
+        "flag": "new"
+      },
+      {
+        "category": "Writers in Production",
+        "change": "Trigger changed: 'not more than 3 weeks of overlap' (was 'following closure of room'). Rooms opening Jan 1, 2027+.",
+        "flag": "changed"
+      },
+      {
+        "category": "Span Protection",
+        "change": "Non-cable threshold: $450K \u2192 $475K effective May 2, 2027.",
+        "flag": "changed"
+      },
+      {
+        "category": "SVOD Residual Bases",
+        "change": "+2.5% for programs written on/after May 2, 2027; +2.5% again on/after May 2, 2029.",
+        "flag": "changed"
+      },
+      {
+        "category": "Foreign HBSVOD Tier 4",
+        "change": "90% \u2192 95% for services with 75M+ foreign subscribers. Effective for material written on/after May 2, 2026.",
+        "flag": "changed"
+      },
+      {
+        "category": "Performance-Metric Bonus",
+        "change": "50% \u2192 75% of applicable fixed residual for programs released on/after January 1, 2027.",
+        "flag": "changed"
+      },
+      {
+        "category": "Teleplay-Only Residual",
+        "change": "NEW: Sole 'Teleplay by' writer (no Story credit) now receives 100% of story+teleplay residual \u2014 44\u201354% increase.",
+        "flag": "new"
+      },
+      {
+        "category": "AI \u2014 GAI Licensing",
+        "change": "NEW: Company must notify Guild if it licenses covered material to train a public-facing commercial GAI system.",
+        "flag": "new"
+      },
+      {
+        "category": "Electronic Copies",
+        "change": "Credited writers receive digitally watermarked electronic copy of final air version \u2014 replaces old DVD requirement.",
+        "flag": "changed"
+      }
+    ]
+  }
+
 };
+
 // ============================================================
 // END DATA SECTION
 // ============================================================
@@ -1793,6 +2486,238 @@ function showPage(id) {
 }
 
 // Load data and render
+
+function renderOverview() {
+  const d = EMBEDDED_RULES.agreement_overview;
+  let changesHTML = '';
+  for (const c of d.what_changed) {
+    const f = c.flag ? flagHTML(c.flag, c.flag || 'changed') : '';
+    changesHTML += `<tr>
+      <td style="font-weight:500;white-space:nowrap">${c.category} ${f}</td>
+      <td style="font-size:12px;color:var(--text-secondary)">${c.change}</td>
+    </tr>`;
+  }
+  const metaHTML = `<div class="hp-grid" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="hp-cell"><div class="hp-label">Term</div><div class="hp-value" style="font-size:15px">${d.term}</div></div>
+    <div class="hp-cell"><div class="hp-label">Effective</div><div class="hp-value" style="font-size:15px">${d.effective}</div></div>
+    <div class="hp-cell"><div class="hp-label">Prior agreement</div><div class="hp-value" style="font-size:15px">${d.prior_agreement}</div></div>
+  </div>
+  <div style="padding:12px 16px;font-size:12.5px;color:var(--text-secondary);border-top:0.5px solid var(--border)">${d.structure}</div>`;
+
+  const changesTableHTML = `<table><thead><tr><th style="width:200px">Area</th><th>Change</th></tr></thead><tbody>${changesHTML}</tbody></table>`;
+
+  document.getElementById('overview-subtitle').textContent = `${d.parties} | Effective ${d.effective}`;
+  document.getElementById('overview-content').innerHTML =
+    buildCard('Agreement Terms', null, metaHTML, null) +
+    buildCard('What Changed in 2026 (vs. 2023 MBA)', null, changesTableHTML, 'Green = new provision. Yellow = changed from 2023. All 2023 MBA provisions not listed here remain unchanged.');
+}
+
+function renderResidualsTV() {
+  const d = EMBEDDED_RULES.residuals;
+
+  // Who receives table
+  const whoHTML = `<table><thead><tr><th>Credit type</th><th>Residual %</th></tr></thead><tbody>` +
+    d.who_receives.dramatic_tv_and_new_media.map(r =>
+      `<tr><td style="font-weight:500">${r.credit}</td><td class="col-y1" style="text-align:right">${r.pct}</td></tr>`
+    ).join('') + '</tbody></table>' +
+    `<div style="padding:10px 14px;font-size:11.5px;color:var(--changed-text);background:var(--changed-bg);border-top:0.5px solid var(--border)">${d.who_receives.note_2026}</div>`;
+
+  // NPT
+  const nptHTML = `<div class="rule-section"><div class="rule-label">Formula</div><div class="rule-text">${d.network_prime_time.formula}</div></div>
+    <div class="rule-section"><div class="rule-label">Due date</div><div class="rule-text">${d.network_prime_time.due}</div></div>
+    <div class="rule-section"><div class="rule-label">Promotional launch exception</div><div class="rule-text">${d.network_prime_time.promotional_launch}</div></div>
+    <div class="rule-section"><div class="rule-label">Example</div><div class="rule-text">${d.network_prime_time.example}</div></div>`;
+
+  // Build declining schedule table
+  function buildDecliningTable(schedule) {
+    return `<table><thead><tr><th>Run</th><th style="text-align:right">% of residual base</th></tr></thead><tbody>` +
+      schedule.map(r => `<tr><td class="col-label">${r.run}</td><td class="col-y1" style="text-align:right">${r.pct}</td></tr>`).join('') +
+      '</tbody></table>';
+  }
+
+  // Pay TV
+  const payHTML = `<div class="rule-section"><div class="rule-label">Formula</div><div class="rule-text">${d.pay_television.formula}</div></div>
+    <div class="rule-section"><div class="rule-label">Exhibition year definition</div><div class="rule-text">${d.pay_television.exhibition_year}</div></div>
+    <div class="rule-section"><div class="rule-label">Due date</div><div class="rule-text">${d.pay_television.due}</div></div>
+    <div class="rule-section"><div class="rule-label">OTT services (MAX, Paramount+ with Showtime)</div><div class="rule-text">${d.pay_television.ott_note}</div></div>
+    <div class="rule-section"><div class="rule-label">Example — 1-hour</div><div class="rule-text">${d.pay_television.example_1hr}</div></div>
+    <div class="rule-section"><div class="rule-label">Example — half-hour</div><div class="rule-text">${d.pay_television.example_half}</div></div>`;
+
+  // Cross-market table
+  const crossHTML = `<table><thead><tr><th style="width:240px">Reuse market</th><th>Rate</th></tr></thead><tbody>` +
+    d.cross_market_reuse.rates.map(r =>
+      `<tr><td style="font-weight:500;font-size:12px">${r.market}</td><td class="col-label" style="font-size:12px">${r.rate}</td></tr>`
+    ).join('') + '</tbody></table>';
+
+  document.getElementById('residuals-tv-content').innerHTML =
+    buildCard(d.who_receives.label, 'For dramatic television and new media. Revenue-based residuals split by credit type.', whoHTML, null) +
+    buildCard(d.network_prime_time.label, `Article ${d.network_prime_time.article}`, nptHTML, null) +
+    buildCard(d.network_non_prime_time.label, `${d.network_non_prime_time.article} · ${d.network_non_prime_time.formula}`, buildDecliningTable(d.network_non_prime_time.schedule), null) +
+    buildCard(d.syndication_reruns.label, d.syndication_reruns.note, buildDecliningTable(d.syndication_reruns.schedule), null) +
+    buildCard(d.pay_television.label, `Article ${d.pay_television.article}`, payHTML, null) +
+    buildCard(d.cross_market_reuse.label, d.cross_market_reuse.note, crossHTML, null) +
+    buildCard(d.late_payment.label, null,
+      `<div class="rule-section"><div class="rule-text"><strong>${d.late_payment.rate}</strong> — ${d.late_payment.accrual}</div></div>`, null);
+}
+
+function renderResidualsSVOD() {
+  const d = EMBEDDED_RULES.residuals.hbsvod_domestic;
+  const df = EMBEDDED_RULES.residuals.hbsvod_foreign;
+  const pmb = EMBEDDED_RULES.residuals.performance_metric_bonus;
+  const gran = EMBEDDED_RULES.residuals.grandfathering;
+
+  function buildBasesTable(basesData) {
+    return `<table><thead><tr><th style="width:200px">Length</th><th style="text-align:right">Story</th><th style="text-align:right">Teleplay</th><th style="text-align:right">Story & Teleplay</th></tr></thead><tbody>` +
+      basesData.bases.map(b => `<tr>
+        <td class="col-label">${b.length}</td>
+        <td class="col-y1">$${b.story.toLocaleString()}</td>
+        <td class="col-y1">$${b.teleplay.toLocaleString()}</td>
+        <td class="col-y1">$${b.story_teleplay.toLocaleString()}</td>
+      </tr>`).join('') + '</tbody></table>';
+  }
+
+  const formulaHTML = `<div class="rule-section"><div class="rule-label">Formula</div><div class="rule-text" style="font-size:15px;font-weight:500">${d.formula}</div></div>
+    <div class="rule-section"><div class="rule-label">Initial comp window</div><div class="rule-text">${d.initial_comp_window}</div></div>
+    <div class="rule-section"><div class="rule-label">Due date</div><div class="rule-text">${d.due}</div></div>
+    <div class="rule-section"><div class="rule-label">Worked example</div><div class="rule-text">${d.worked_example}</div></div>`;
+
+  const subsHTML = `<table><thead><tr><th>Tier</th><th>Domestic subscribers</th><th style="text-align:right">Factor</th><th>Platforms</th></tr></thead><tbody>` +
+    d.domestic_subscriber_factors.tiers.map(t => `<tr>
+      <td style="font-weight:600;text-align:center">${t.tier}</td>
+      <td class="col-label">${t.subscribers}</td>
+      <td class="col-y1" style="text-align:right;font-weight:600">${t.factor}</td>
+      <td style="font-size:11px;color:var(--text-tertiary)">${t.platforms}</td>
+    </tr>`).join('') + '</tbody></table>';
+
+  const eyHTML = `<table><thead><tr><th>Exhibition year</th><th style="text-align:right">Percentage</th></tr></thead><tbody>` +
+    d.exhibition_year_percentages.schedule.map(y => `<tr>
+      <td class="col-label">${y.year}</td>
+      <td class="col-y1" style="text-align:right;font-weight:600">${y.pct}</td>
+    </tr>`).join('') + '</tbody></table>';
+
+  const foreignHTML = `<table><thead><tr><th>Tier</th><th>Foreign subscribers</th><th style="text-align:right">Factor</th><th>Platforms</th></tr></thead><tbody>` +
+    df.tiers_2026.map(t => `<tr>
+      <td style="font-weight:600;text-align:center">${t.tier}</td>
+      <td class="col-label">${t.foreign_subscribers}</td>
+      <td class="${t.flag ? 'col-highlight' : 'col-y1'}" style="text-align:right;font-weight:600">${t.factor} ${t.flag ? flagHTML('changed','↑ 2026') : ''}</td>
+      <td style="font-size:11px;color:var(--text-tertiary)">${t.platforms}</td>
+    </tr>`).join('') + '</tbody></table>';
+
+  const pmbHTML = `<div class="rule-section"><div class="rule-label">Trigger</div><div class="rule-text">${pmb.trigger}</div></div>
+    <div class="rule-section"><div class="rule-label">Before Jan 1, 2027</div><div class="rule-text">${pmb.pre_jan_2027}</div></div>
+    <div class="rule-section"><div class="rule-label">Jan 1, 2027 and after ${flagHTML('changed', pmb.flag_label)}</div><div class="rule-text" style="color:var(--new-text);font-weight:500">${pmb.jan_2027_plus}</div></div>
+    <div class="rule-section"><div class="rule-label">Due date</div><div class="rule-text">${pmb.due}</div></div>
+    <div class="rule-section"><div class="rule-label">Example</div><div class="rule-text">${pmb.example}</div></div>`;
+
+  document.getElementById('residuals-svod-content').innerHTML =
+    buildCard('Formula & How It Works', `Article ${d.article}`, formulaHTML, null) +
+    buildCard(d.residual_bases_2023.label, d.residual_bases_2023.note, buildBasesTable(d.residual_bases_2023), null) +
+    buildCard(d.residual_bases_2027.label, null, buildBasesTable(d.residual_bases_2027), null) +
+    buildCard(d.residual_bases_2029.label, null, buildBasesTable(d.residual_bases_2029), null) +
+    buildCard(d.domestic_subscriber_factors.label, d.domestic_subscriber_factors.note, subsHTML, null) +
+    buildCard(d.exhibition_year_percentages.label, null, eyHTML, null) +
+    buildCard(`Foreign Subscriber Tiers ${flagHTML('changed','Tier 4 updated 2026')}`, df.formula, foreignHTML, df.tier4_grandfathering + ' ' + df.peacock_note) +
+    buildCard(`Performance-Metric Bonus ${flagHTML('changed', pmb.flag_label)}`, null, pmbHTML, null) +
+    buildCard(gran.label, null, `<div class="rule-section"><div class="rule-text">${gran.note}</div></div>`, null);
+}
+
+function renderResidualsCable() {
+  const d = EMBEDDED_RULES.residuals.basic_cable_sanchez;
+
+  const sanchezHTML = `<div class="rule-section"><div class="rule-label">Formula</div><div class="rule-text">Percentage of residual base. <strong>${d.due}</strong></div></div>` +
+    `<table><thead><tr><th>Run</th><th style="text-align:right">% of residual base</th></tr></thead><tbody>` +
+    d.schedule.map(r => `<tr><td class="col-label">${r.run}</td><td class="col-y1" style="text-align:right;font-weight:600">${r.pct}</td></tr>`).join('') +
+    `</tbody></table>`;
+
+  const hitchHTML = `<div class="rule-section"><div class="rule-label">Definition</div><div class="rule-text">${d.hitchcock.applies_to}</div></div>
+    <div class="rule-section"><div class="rule-label">Formula (dramatic)</div><div class="rule-text">${d.hitchcock.formula}</div></div>
+    <div class="rule-section"><div class="rule-label">Formula (other programs)</div><div class="rule-text">${d.hitchcock.other}</div></div>`;
+
+  document.getElementById('residuals-cable-content').innerHTML =
+    buildCard(d.label, `Article ${d.article} · Applies to: ${d.applies_to}`, sanchezHTML, d.example) +
+    buildCard(d.hitchcock.label, null, hitchHTML, null);
+}
+
+function renderSeparated() {
+  const d = EMBEDDED_RULES.separated_rights_tv;
+  const tv = d.television_rights;
+  const res = d.reserved_rights;
+  const cbc = d.created_by_credit;
+  const dev = d.developed_by_credit;
+
+  const whoHTML = `<div class="rule-section"><div class="rule-label">Television movie / MOW</div><div class="rule-text">${d.who_qualifies.tv_movie_mow}</div></div>
+    <div class="rule-section"><div class="rule-label">Episodic series</div><div class="rule-text">${d.who_qualifies.episodic_series}</div></div>
+    <div class="rule-section"><div class="rule-label">Based on source material</div><div class="rule-text">${d.who_qualifies.based_on_source}</div></div>`;
+
+  const tvRightsHTML = `<div class="rule-section"><div class="rule-label">Exclusivity period</div><div class="rule-text">${tv.exclusivity_period}</div></div>
+    <div class="rule-section"><div class="rule-label">After exclusivity expires</div><div class="rule-text">${tv.after_exclusivity}</div></div>
+    <div class="rule-section"><div class="rule-label">Series rights — if produced</div><div class="rule-text">${tv.series_produced}</div></div>
+    <div class="rule-section"><div class="rule-label">Series rights — if NOT produced</div><div class="rule-text" style="color:var(--new-text);font-weight:500">${tv.series_not_produced}</div></div>
+    <div class="rule-section"><div class="rule-label">Second pilot</div><div class="rule-text">${tv.second_pilot}</div></div>`;
+
+  const resHTML = `<ul class="rule-list">` + res.rights.map(r => `<li>${r}</li>`).join('') + `</ul>`;
+
+  const cbcHTML = `<div class="rule-section"><div class="rule-label">Qualification</div><div class="rule-text">${cbc.qualification}</div></div>
+    <div class="rule-section"><div class="rule-label">Creator payments</div><div class="rule-text">${cbc.creator_payments}</div></div>
+    <div class="rule-section"><div class="rule-label">Spin-offs</div><div class="rule-text">${cbc.spinoffs}</div></div>`;
+
+  document.getElementById('separated-content').innerHTML =
+    `<div class="disclaimer">${d.note}</div>` +
+    buildCard('Who Qualifies for TV Separated Rights', `Article ${d.article}`, whoHTML, null) +
+    buildCard(tv.label, null, tvRightsHTML, null) +
+    buildCard(res.label, null, `<div class="rule-section">${resHTML}</div>`, null) +
+    buildCard(`${cbc.label} ${flagHTML('','')}`  .trim(), cbc.note, cbcHTML, null) +
+    buildCard(dev.label, dev.note, `<div class="rule-section"><div class="rule-text">${dev.rights}</div></div>`, null);
+}
+
+function renderPilots() {
+  const d = EMBEDDED_RULES.pilots;
+  const html_content =
+    buildCard(d.minimum_compensation.label, `Article ${d.article}`,
+      `<div class="rule-section"><div class="rule-text">${d.minimum_compensation.rule}</div></div>
+       <div class="rule-section"><div class="rule-label">SVOD note</div><div class="rule-text">${d.minimum_compensation.svod_note}</div></div>`, null) +
+    buildCard(d.backup_scripts.label, null,
+      `<div class="rule-section"><div class="rule-text">${d.backup_scripts.rule}</div></div>
+       <div class="rule-section"><div class="rule-label">Definition</div><div class="rule-text">${d.backup_scripts.definition}</div></div>`, null) +
+    buildCard('Commencement Payment', null,
+      `<div class="rule-section"><div class="rule-text">${d.commencement_payment}</div></div>`, null) +
+    buildCard('Separated Rights Note', null,
+      `<div class="rule-section"><div class="rule-text">${d.separated_rights_note}</div></div>`, null) +
+    buildCard(`If/Come Pilot Deals ${flagHTML(d.if_come_2026.flag, d.if_come_2026.flag_label)}`, null,
+      `<div class="rule-section"><div class="rule-text">${d.if_come_2026.rule}</div></div>`, null);
+  document.getElementById('pilots-content').innerHTML = html_content;
+}
+
+function renderPayment() {
+  const d = EMBEDDED_RULES.payment_procedures;
+  const t = d.teams;
+  const opt = d.options_tv;
+
+  const teamsHTML = `<div class="rule-section"><div class="rule-label">2-writer team</div><div class="rule-text">${t.two_writer}</div></div>
+    <div class="rule-section"><div class="rule-label">3-writer team</div><div class="rule-text">${t.three_writer}</div></div>
+    <div class="rule-section"><div class="rule-label">H&P contributions</div><div class="rule-text">${t.hp}</div></div>
+    <div class="rule-section"><div class="rule-label">Aggregate formulas</div><div class="rule-text">${t.no_aggregate}</div></div>`;
+
+  const optionsHTML = `<div class="rule-section"><div class="rule-text">${opt.rule}</div></div>
+    <div class="rule-section"><div class="rule-label">Who is a professional writer?</div><div class="rule-text">${opt.professional_writer}</div></div>`;
+
+  const installHTML = `<div class="rule-section"><div class="rule-label">Story</div><div class="rule-text">${d.installment_schedule.story}</div></div>
+    <div class="rule-section"><div class="rule-label">First draft teleplay</div><div class="rule-text">${d.installment_schedule.first_draft}</div></div>
+    <div class="rule-section"><div class="rule-label">Final draft</div><div class="rule-text">${d.installment_schedule.final_draft}</div></div>`;
+
+  document.getElementById('payment-content').innerHTML =
+    buildCard(d.delivery_payment.label, `Article ${d.article}`,
+      `<div class="rule-section"><div class="rule-text">${d.delivery_payment.rule}</div></div>
+       <div class="rule-section"><div class="rule-label">Not contingent on approval</div><div class="rule-text">${d.delivery_payment.not_contingent}</div></div>
+       <div class="rule-section"><div class="rule-label">Late payment</div><div class="rule-text">${d.delivery_payment.late_interest}</div></div>`, null) +
+    buildCard(d.installment_schedule.label, null, installHTML, null) +
+    buildCard(d.commencement_payment.label, null, `<div class="rule-section"><div class="rule-text">${d.commencement_payment.rule}</div></div>`, null) +
+    buildCard(d.deal_memo_timing.label, null, `<div class="rule-section"><div class="rule-text">${d.deal_memo_timing.rule}</div></div>`, null) +
+    buildCard(d.conditions_precedent.label, null, `<div class="rule-section"><div class="rule-text">${d.conditions_precedent.rule}</div></div>`, null) +
+    buildCard(t.label, null, teamsHTML, null) +
+    buildCard(opt.label, null, optionsHTML, null);
+}
+
 async function init() {
   try {
     RATES = EMBEDDED_RATES;
@@ -1802,6 +2727,7 @@ async function init() {
     document.getElementById('sidebar-term').textContent = `${meta.effective} – ${meta.expires}`;
     document.title = `${meta.agreement} Reference`;
 
+    renderOverview();
     renderSVOD();
     renderNPT();
     renderCable();
@@ -1813,10 +2739,16 @@ async function init() {
     renderRewPol();
     renderPgmFees();
     renderResiduals();
+    renderResidualsTV();
+    renderResidualsSVOD();
+    renderResidualsCable();
     renderHP();
     renderAI();
     renderCredits();
+    renderSeparated();
     renderIfCome();
+    renderPilots();
+    renderPayment();
 
   } catch(e) {
     document.getElementById('main-content').innerHTML = `<div style="padding:2rem;color:var(--caution-text)">Error loading data: ${e.message}. Make sure the data/ folder is in the same directory as index.html.</div>`;
