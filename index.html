@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WGA 2026 MBA Reference</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #f7f6f3;
+    --bg-tertiary: #f0ede8;
+    --text: #1a1a18;
+    --text-secondary: #6b6b66;
+    --text-tertiary: #9b9b96;
+    --border: rgba(0,0,0,0.10);
+    --border-strong: rgba(0,0,0,0.20);
+    --accent: #1a3a5c;
+    --accent-light: #e8eef5;
+    --new-bg: #e8f5ee;
+    --new-text: #1a6b3a;
+    --changed-bg: #fff5e0;
+    --changed-text: #8b5a00;
+    --caution-bg: #fdf0f0;
+    --caution-text: #8b1a1a;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --bg-secondary: #252523;
+      --bg-tertiary: #2e2e2b;
+      --text: #f0ede8;
+      --text-secondary: #a0a09a;
+      --text-tertiary: #6b6b66;
+      --border: rgba(255,255,255,0.10);
+      --border-strong: rgba(255,255,255,0.20);
+      --accent: #7aabdb;
+      --accent-light: #1a2a3a;
+      --new-bg: #0d2a1a;
+      --new-text: #5acf8a;
+      --changed-bg: #2a1f00;
+      --changed-text: #f0b840;
+      --caution-bg: #2a0d0d;
+      --caution-text: #f08080;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+    background: var(--bg-tertiary);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  /* Layout */
+  .app { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: var(--bg);
+    border-right: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 1.5rem 0 2rem;
+  }
+  .main {
+    flex: 1;
+    padding: 2rem 2.5rem;
+    max-width: 960px;
+    overflow-x: hidden;
+  }
+  /* Sidebar */
+  .sidebar-header {
+    padding: 0 1.25rem 1.25rem;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 0.75rem;
+  }
+  .sidebar-guild {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 4px;
+  }
+  .sidebar-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .sidebar-term {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+  }
+  .nav-section {
+    padding: 0.5rem 1.25rem 0.25rem;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+  .nav-item {
+    display: block;
+    padding: 7px 1.25rem;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.1s;
+    text-decoration: none;
+  }
+  .nav-item:hover { color: var(--text); background: var(--bg-secondary); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-light); font-weight: 500; }
+  /* Main content */
+  .page { display: none; }
+  .page.active { display: block; }
+  .page-title { font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .page-subtitle { font-size: 14px; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6; }
+  /* Disclaimer */
+  .disclaimer {
+    background: var(--bg-secondary);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+  .disclaimer strong { color: var(--text); font-weight: 500; }
+  /* Flags */
+  .flag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+    letter-spacing: 0.02em;
+  }
+  .flag-new { background: var(--new-bg); color: var(--new-text); }
+  .flag-changed { background: var(--changed-bg); color: var(--changed-text); }
+  .flag-caution { background: var(--caution-bg); color: var(--caution-text); }
+  /* Section cards */
+  .card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 14px 18px;
+    border-bottom: 0.5px solid var(--border);
+    background: var(--bg-secondary);
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .card-sub {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+  .card-body { padding: 0; }
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th {
+    text-align: left;
+    padding: 8px 14px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    background: var(--bg-secondary);
+    border-bottom: 0.5px solid var(--border);
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+  th:not(:first-child) { text-align: right; }
+  td {
+    padding: 7px 14px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+  }
+  td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+  .row-group td {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    padding: 8px 14px 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .col-label { color: var(--text-secondary); font-size: 12px; }
+  .col-y1 { color: var(--accent); font-weight: 600; }
+  .col-caution { color: var(--caution-text); }
+  .col-highlight { color: var(--changed-text); font-weight: 600; }
+  .col-new { color: var(--new-text); font-weight: 600; }
+  tr:hover td { background: var(--bg-secondary); }
+  tr.row-group:hover td { background: var(--bg-tertiary); }
+  /* Sub-tabs */
+  .subtab-bar {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px 0;
+    border-bottom: 0.5px solid var(--border);
+    background: var(--bg);
+    flex-wrap: wrap;
+  }
+  .subtab {
+    padding: 6px 12px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    border: 0.5px solid transparent;
+    background: none;
+    transition: all 0.1s;
+  }
+  .subtab:hover { color: var(--text); background: var(--bg-secondary); }
+  .subtab.active {
+    color: var(--accent);
+    background: var(--bg);
+    border-color: var(--border);
+    border-bottom-color: var(--bg);
+    font-weight: 500;
+    margin-bottom: -0.5px;
+  }
+  .subtab-panel { display: none; }
+  .subtab-panel.active { display: block; }
+  /* Rule sections */
+  .rule-section { padding: 16px 18px; border-bottom: 0.5px solid var(--border); }
+  .rule-section:last-child { border-bottom: none; }
+  .rule-label { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .rule-article { font-size: 11px; color: var(--text-tertiary); margin-bottom: 8px; }
+  .rule-text { font-size: 12.5px; color: var(--text-secondary); line-height: 1.7; }
+  .rule-list { margin: 8px 0 0 16px; }
+  .rule-list li { font-size: 12.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 3px; }
+  .rule-note {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  /* Staff table */
+  .staff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+  .staff-cell {
+    background: var(--bg);
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .staff-cell-num { font-size: 22px; font-weight: 600; color: var(--accent); }
+  .staff-cell-label { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  /* H&P table */
+  .hp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+  .hp-cell { background: var(--bg); padding: 14px 16px; }
+  .hp-label { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .hp-value { font-size: 20px; font-weight: 600; color: var(--text); }
+  .hp-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  /* Cap table */
+  .cap-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .cap-header { background: var(--bg-secondary); padding: 8px 12px; font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); text-align: center; border-bottom: 0.5px solid var(--border); border-right: 0.5px solid var(--border); }
+  .cap-header:first-child { text-align: left; }
+  .cap-cell { padding: 8px 12px; border-bottom: 0.5px solid var(--border); border-right: 0.5px solid var(--border); font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+  .cap-cell:first-child { text-align: left; color: var(--text-secondary); font-size: 11.5px; }
+  .cap-cell-highlight { color: var(--accent); font-weight: 600; }
+  /* Residual tiers */
+  .tier-table { }
+  /* Mobile */
+  @media (max-width: 700px) {
+    .sidebar { display: none; }
+    .main { padding: 1.25rem; }
+    .cap-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .cap-header:nth-child(n+4), .cap-cell:nth-child(5n), .cap-cell:nth-child(5n+4) { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-guild">WGA</div>
+      <div class="sidebar-title">2026 MBA Reference</div>
+      <div class="sidebar-term" id="sidebar-term">Loading…</div>
+    </div>
+    <div class="nav-section">Minimums</div>
+    <a class="nav-item active" onclick="showPage('svod')">High Budget SVOD</a>
+    <a class="nav-item" onclick="showPage('npt')">Network Prime Time</a>
+    <a class="nav-item" onclick="showPage('cable')">Basic Cable</a>
+    <a class="nav-item" onclick="showPage('otnpt')">Other Than NPT</a>
+    <div class="nav-section">Writers Room</div>
+    <a class="nav-item" onclick="showPage('weekly')">Weekly Staff Rates</a>
+    <a class="nav-item" onclick="showPage('devroom')">Development Room</a>
+    <a class="nav-item" onclick="showPage('staffing')">Staffing Rules</a>
+    <a class="nav-item" onclick="showPage('production')">Writers in Production</a>
+    <div class="nav-section">Other Compensation</div>
+    <a class="nav-item" onclick="showPage('rewpol')">Rewrites, Polishes & Formats</a>
+    <a class="nav-item" onclick="showPage('pgmfees')">Program Fees & Span</a>
+    <a class="nav-item" onclick="showPage('residuals')">SVOD Residuals</a>
+    <a class="nav-item" onclick="showPage('hp')">Health & Pension</a>
+    <div class="nav-section">Rules & Provisions</div>
+    <a class="nav-item" onclick="showPage('ai')">Artificial Intelligence</a>
+    <a class="nav-item" onclick="showPage('credits')">Credits</a>
+    <a class="nav-item" onclick="showPage('ifcome')">If/Come Deals</a>
+  </nav>
+
+  <main class="main" id="main-content">
+
+    <!-- SVOD PAGE -->
+    <div class="page active" id="page-svod">
+      <div class="page-title">High Budget SVOD — Initial Compensation</div>
+      <div class="page-subtitle" id="svod-subtitle">Loading…</div>
+      <div class="disclaimer" id="svod-disclaimer">Loading…</div>
+      <div id="svod-content">Loading…</div>
+    </div>
+
+    <!-- NPT PAGE -->
+    <div class="page" id="page-npt">
+      <div class="page-title">Network Prime Time — Script Fees</div>
+      <div class="page-subtitle" id="npt-subtitle">Loading…</div>
+      <div class="disclaimer" id="npt-disclaimer">Loading…</div>
+      <div id="npt-content">Loading…</div>
+    </div>
+
+    <!-- CABLE PAGE -->
+    <div class="page" id="page-cable">
+      <div class="page-title">Basic Cable — High Budget (Season 2+)</div>
+      <div class="page-subtitle" id="cable-subtitle">Loading…</div>
+      <div id="cable-content">Loading…</div>
+    </div>
+
+    <!-- OTNPT PAGE -->
+    <div class="page" id="page-otnpt">
+      <div class="page-title">Other Than Network Prime Time</div>
+      <div class="page-subtitle" id="otnpt-subtitle">Loading…</div>
+      <div id="otnpt-content">Loading…</div>
+    </div>
+
+    <!-- WEEKLY STAFF PAGE -->
+    <div class="page" id="page-weekly">
+      <div class="page-title">Weekly Staff Rates (Article 14.K.)</div>
+      <div class="page-subtitle">Writers employed in additional capacities — weekly minimums by level and guarantee length. Applies to rooms for new seasons starting on or after December 10, 2023.</div>
+      <div id="weekly-content">Loading…</div>
+    </div>
+
+    <!-- DEV ROOM PAGE -->
+    <div class="page" id="page-devroom">
+      <div class="page-title">Development Room Rates</div>
+      <div class="page-subtitle" id="devroom-subtitle">Loading…</div>
+      <div id="devroom-content">Loading…</div>
+    </div>
+
+    <!-- STAFFING RULES PAGE -->
+    <div class="page" id="page-staffing">
+      <div class="page-title">Writers Room — Minimum Staff Size</div>
+      <div class="page-subtitle">Post-greenlit room requirements. These are mandatory minimums — not guidelines.</div>
+      <div id="staffing-content">Loading…</div>
+    </div>
+
+    <!-- WRITERS IN PRODUCTION PAGE -->
+    <div class="page" id="page-production">
+      <div class="page-title">Writers in Production</div>
+      <div class="page-subtitle" id="production-subtitle">Loading…</div>
+      <div id="production-content">Loading…</div>
+    </div>
+
+    <!-- REWRITES & POLISHES PAGE -->
+    <div class="page" id="page-rewpol">
+      <div class="page-title">Rewrites, Polishes & Format Fees</div>
+      <div class="page-subtitle">Per-assignment revision fees. Paid in addition to any weekly rate when writer is on staff.</div>
+      <div id="rewpol-content">Loading…</div>
+    </div>
+
+    <!-- PROGRAM FEES & SPAN PAGE -->
+    <div class="page" id="page-pgmfees">
+      <div class="page-title">Program Fees & Span Protection</div>
+      <div class="page-subtitle">Program fees apply to network prime time episodic series only. Span protection governs how episodic fees are spread across weeks of employment.</div>
+      <div id="pgmfees-content">Loading…</div>
+    </div>
+
+    <!-- RESIDUALS PAGE -->
+    <div class="page" id="page-residuals">
+      <div class="page-title">SVOD Residual Structure</div>
+      <div class="page-subtitle">High Budget SVOD residual framework. Initial comp covers 90 days worldwide — residuals begin after that window.</div>
+      <div id="residuals-content">Loading…</div>
+    </div>
+
+    <!-- HEALTH & PENSION PAGE -->
+    <div class="page" id="page-hp">
+      <div class="page-title">Health & Pension Contributions</div>
+      <div class="page-subtitle">Employer contribution rates and caps. The health contribution rate increase from 13% to 16.25% is the largest single-deal increase in Health Fund history.</div>
+      <div id="hp-content">Loading…</div>
+    </div>
+
+    <!-- AI PAGE -->
+    <div class="page" id="page-ai">
+      <div class="page-title">Generative Artificial Intelligence</div>
+      <div class="page-subtitle" id="ai-subtitle">Loading…</div>
+      <div id="ai-content">Loading…</div>
+    </div>
+
+    <!-- CREDITS PAGE -->
+    <div class="page" id="page-credits">
+      <div class="page-title">Writing Credits</div>
+      <div class="page-subtitle">Credit determination is governed by Television Schedule A. This page summarizes standard credits and key 2026 changes — consult the full MBA for arbitration procedures.</div>
+      <div id="credits-content">Loading…</div>
+    </div>
+
+    <!-- IF/COME PAGE -->
+    <div class="page" id="page-ifcome">
+      <div class="page-title">If/Come Pilot Deals</div>
+      <div class="page-subtitle" id="ifcome-subtitle">Loading…</div>
+      <div id="ifcome-content">Loading…</div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ============================================================
+// DATA SECTION — UPDATE THIS TO REFLECT A NEW AGREEMENT
+// To update rates: find the category below and change the numbers.
+// To update rules: find the section below and edit the text.
+// After saving, just refresh the browser — no other steps needed.
+// ============================================================
+const EMBEDDED_RATES = {
+  "_meta": {
+    "agreement": "2026 WGA MBA",
+    "effective": "May 2, 2026",
+    "expires": "May 1, 2030",
+    "prior_agreement": "2023 WGA MBA",
+    "note": "All dollar figures are minimums. Year 1 = 2023 Y3 baseline × 1.015. Years 2–4 compound at 3% annually. Years 3–4 subject to pension diversion (may reduce effective increase to 2.5%).",
+    "escalation": {
+      "year1": { "label": "2026 Y1", "dates": "5/2/26–5/1/27", "increase_pct": 1.5 },
+      "year2": { "label": "2027 Y2", "dates": "5/2/27–5/1/28", "increase_pct": 3.0 },
+      "year3": { "label": "2028 Y3", "dates": "5/2/28–5/1/29", "increase_pct": 3.0, "diversion_caution": true },
+      "year4": { "label": "2029 Y4", "dates": "5/2/29–5/1/30", "increase_pct": 3.0, "diversion_caution": true }
+    },
+    "last_updated": "June 2026",
+    "source": "2026 WGA MBA MOA (April 4, 2026) + 2023 Schedule of Minimums Year 3"
+  },
+
+  "script_fees": {
+
+    "network_prime_time": {
+      "label": "Network Prime Time",
+      "article": "13.B.7.d.",
+      "applies_to": "ABC, CBS, NBC, Fox. Also Pay TV where program is type generally produced for network prime time.",
+      "pilot_multiplier": 1.50,
+      "backup_script_multiplier": 1.15,
+      "lengths": [
+        {
+          "label": "15 min or less",
+          "baseline": { "story": 5782, "teleplay": 14043, "story_teleplay": 17370 },
+          "year1":    { "story": 5869, "teleplay": 14254, "story_teleplay": 17631 },
+          "year2":    { "story": 6045, "teleplay": 14681, "story_teleplay": 18160 },
+          "year3":    { "story": 6226, "teleplay": 15121, "story_teleplay": 18705 },
+          "year4":    { "story": 6413, "teleplay": 15575, "story_teleplay": 19266 }
+        },
+        {
+          "label": "30 min or less",
+          "baseline": { "story": 10601, "teleplay": 22802, "story_teleplay": 31793 },
+          "year1":    { "story": 10760, "teleplay": 23144, "story_teleplay": 32270 },
+          "year2":    { "story": 11083, "teleplay": 23838, "story_teleplay": 33238 },
+          "year3":    { "story": 11415, "teleplay": 24553, "story_teleplay": 34235 },
+          "year4":    { "story": 11757, "teleplay": 25290, "story_teleplay": 35262 }
+        },
+        {
+          "label": "60 min or less",
+          "baseline": { "story": 18658, "teleplay": 30764, "story_teleplay": 46759 },
+          "year1":    { "story": 18938, "teleplay": 31225, "story_teleplay": 47460 },
+          "year2":    { "story": 19506, "teleplay": 32162, "story_teleplay": 48884 },
+          "year3":    { "story": 20091, "teleplay": 33127, "story_teleplay": 50351 },
+          "year4":    { "story": 20694, "teleplay": 34121, "story_teleplay": 51861 }
+        },
+        {
+          "label": "90 min or less (over 75 min)",
+          "baseline": { "story": 24296, "teleplay": 44325, "story_teleplay": 65788 },
+          "year1":    { "story": 24661, "teleplay": 44990, "story_teleplay": 66775 },
+          "year2":    { "story": 25400, "teleplay": 46340, "story_teleplay": 68779 },
+          "year3":    { "story": 26162, "teleplay": 47730, "story_teleplay": 70842 },
+          "year4":    { "story": 26947, "teleplay": 49162, "story_teleplay": 72967 }
+        },
+        {
+          "label": "120 min or less — Episodic (over 90 min)",
+          "baseline": { "story": 33287, "teleplay": 56867, "story_teleplay": 86561 },
+          "year1":    { "story": 33786, "teleplay": 57720, "story_teleplay": 87859 },
+          "year2":    { "story": 34800, "teleplay": 59452, "story_teleplay": 90495 },
+          "year3":    { "story": 35844, "teleplay": 61235, "story_teleplay": 93210 },
+          "year4":    { "story": 36919, "teleplay": 63072, "story_teleplay": 96006 }
+        },
+        {
+          "label": "120 min or less — Non-Episodic (over 90 min)",
+          "baseline": { "story": 36329, "teleplay": 62058, "story_teleplay": 94611 },
+          "year1":    { "story": 36874, "teleplay": 62989, "story_teleplay": 96030 },
+          "year2":    { "story": 37980, "teleplay": 64878, "story_teleplay": 98911 },
+          "year3":    { "story": 39119, "teleplay": 66825, "story_teleplay": 101878 },
+          "year4":    { "story": 40293, "teleplay": 68830, "story_teleplay": 104934 }
+        },
+        {
+          "label": "Per additional 30 min (over 120 min)",
+          "is_addon": true,
+          "baseline": { "story": 5584, "teleplay": 10413, "story_teleplay": 13974 },
+          "year1":    { "story": 5668, "teleplay": 10569, "story_teleplay": 14183 },
+          "year2":    { "story": 5838, "teleplay": 10886, "story_teleplay": 14609 },
+          "year3":    { "story": 6013, "teleplay": 11213, "story_teleplay": 15047 },
+          "year4":    { "story": 6193, "teleplay": 11549, "story_teleplay": 15498 }
+        }
+      ]
+    },
+
+    "high_budget_svod": {
+      "label": "High Budget SVOD",
+      "article": "Sideletter on New Media",
+      "applies_to": "Subscription streaming platforms. Budget thresholds determine Tier 1 (NPT rates) vs Tier 2 (OTNPT rates).",
+      "tier1_note": "Tier 1 (NPT rates): ≥$2.1M/ep for 20–35 min; ≥$3.8M/ep for 36–65 min; ≥$4M/ep for 66–95 min; ≥$4.5M/ep for 96+ min.",
+      "tier2_note": "Tier 2 (OTNPT rates): $1.03M–$2.1M/ep for 20–35 min; $1.75M–$3.8M/ep for 36–65 min; $3M–$4M/ep for 66–95 min; $3M–$4.5M/ep for 96+ min.",
+      "pilot_multiplier": 1.50,
+      "backup_script_multiplier": 1.15,
+      "tiers": [
+        {
+          "tier": 1,
+          "label": "Tier 1 — 20–35 min (≥$2.1M/ep) — NPT 30-min rates",
+          "lengths": [
+            {
+              "label": "20–35 min",
+              "baseline": { "story": 10601, "teleplay": 22802, "story_teleplay": 31793 },
+              "year1":    { "story": 10760, "teleplay": 23144, "story_teleplay": 32270 },
+              "year2":    { "story": 11083, "teleplay": 23838, "story_teleplay": 33238 },
+              "year3":    { "story": 11415, "teleplay": 24553, "story_teleplay": 34235 },
+              "year4":    { "story": 11757, "teleplay": 25290, "story_teleplay": 35262 }
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "label": "Tier 1 — 36–65 min (≥$3.8M/ep) — NPT 60-min rates",
+          "lengths": [
+            {
+              "label": "36–65 min",
+              "baseline": { "story": 18658, "teleplay": 30764, "story_teleplay": 46759 },
+              "year1":    { "story": 18938, "teleplay": 31225, "story_teleplay": 47460 },
+              "year2":    { "story": 19506, "teleplay": 32162, "story_teleplay": 48884 },
+              "year3":    { "story": 20091, "teleplay": 33127, "story_teleplay": 50351 },
+              "year4":    { "story": 20694, "teleplay": 34121, "story_teleplay": 51861 }
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "label": "Tier 1 — 66–95 min (≥$4M/ep) — NPT 90-min rates",
+          "lengths": [
+            {
+              "label": "66–95 min",
+              "baseline": { "story": 24296, "teleplay": 44325, "story_teleplay": 65788 },
+              "year1":    { "story": 24661, "teleplay": 44990, "story_teleplay": 66775 },
+              "year2":    { "story": 25400, "teleplay": 46340, "story_teleplay": 68779 },
+              "year3":    { "story": 26162, "teleplay": 47730, "story_teleplay": 70842 },
+              "year4":    { "story": 26947, "teleplay": 49162, "story_teleplay": 72967 }
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "label": "Tier 1 — 96+ min (≥$4.5M/ep) — NPT 120-min episodic rates",
+          "lengths": [
+            {
+              "label": "96+ min",
+              "baseline": { "story": 33287, "teleplay": 56867, "story_teleplay": 86561 },
+              "year1":    { "story": 33786, "teleplay": 57720, "story_teleplay": 87859 },
+              "year2":    { "story": 34800, "teleplay": 59452, "story_teleplay": 90495 },
+              "year3":    { "story": 35844, "teleplay": 61235, "story_teleplay": 93210 },
+              "year4":    { "story": 36919, "teleplay": 63072, "story_teleplay": 96006 }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "label": "Tier 2 — 20–35 min ($1.03M–$2.1M/ep) — OTNPT 30-min rates",
+          "lengths": [
+            {
+              "label": "20–35 min",
+              "baseline": { "story": 7464, "teleplay": 12121, "story_teleplay": 18657 },
+              "year1":    { "story": 7576, "teleplay": 12303, "story_teleplay": 18937 },
+              "year2":    { "story": 7803, "teleplay": 12672, "story_teleplay": 19505 },
+              "year3":    { "story": 8037, "teleplay": 13052, "story_teleplay": 20090 },
+              "year4":    { "story": 8278, "teleplay": 13444, "story_teleplay": 20693 }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "label": "Tier 2 — 36–65 min ($1.75M–$3.8M/ep) — OTNPT 60-min rates",
+          "lengths": [
+            {
+              "label": "36–65 min",
+              "baseline": { "story": 13565, "teleplay": 23491, "story_teleplay": 33913 },
+              "year1":    { "story": 13768, "teleplay": 23843, "story_teleplay": 34422 },
+              "year2":    { "story": 14181, "teleplay": 24558, "story_teleplay": 35455 },
+              "year3":    { "story": 14606, "teleplay": 25295, "story_teleplay": 36519 },
+              "year4":    { "story": 15044, "teleplay": 26054, "story_teleplay": 37615 }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "label": "Tier 2 — 66–95 min ($3M–$4M/ep) — OTNPT 90-min rates",
+          "lengths": [
+            {
+              "label": "66–95 min",
+              "baseline": { "story": 20387, "teleplay": 36132, "story_teleplay": 50965 },
+              "year1":    { "story": 20693, "teleplay": 36674, "story_teleplay": 51729 },
+              "year2":    { "story": 21314, "teleplay": 37774, "story_teleplay": 53281 },
+              "year3":    { "story": 21953, "teleplay": 38907, "story_teleplay": 54879 },
+              "year4":    { "story": 22612, "teleplay": 40074, "story_teleplay": 56525 }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "label": "Tier 2 — 96+ min ($3M–$4.5M/ep) — OTNPT 120-min rates",
+          "lengths": [
+            {
+              "label": "96+ min",
+              "baseline": { "story": 26714, "teleplay": 47930, "story_teleplay": 66789 },
+              "year1":    { "story": 27115, "teleplay": 48649, "story_teleplay": 67791 },
+              "year2":    { "story": 27928, "teleplay": 50108, "story_teleplay": 69825 },
+              "year3":    { "story": 28766, "teleplay": 51611, "story_teleplay": 71920 },
+              "year4":    { "story": 29629, "teleplay": 53159, "story_teleplay": 74077 }
+            }
+          ]
+        }
+      ]
+    },
+
+    "basic_cable_high_budget": {
+      "label": "Basic Cable — High Budget (Season 2+)",
+      "article": "Appendix C, Para. 2.b.(1)",
+      "applies_to": "High budget (≥$1.2M/ep) one-hour dramatic series in their 2nd or subsequent season. Season 1 uses OTNPT rates.",
+      "season1_note": "Season 1 cable uses OTNPT 60-min high budget rates.",
+      "pilot_multiplier": 1.50,
+      "backup_script_multiplier": 1.15,
+      "lengths": [
+        {
+          "label": "60 min or less (≥$1.2M/ep, Season 2+)",
+          "baseline": { "story": 14443, "teleplay": 25014, "story_teleplay": 36111 },
+          "year1":    { "story": 14660, "teleplay": 25389, "story_teleplay": 36653 },
+          "year2":    { "story": 15100, "teleplay": 26151, "story_teleplay": 37752 },
+          "year3":    { "story": 15553, "teleplay": 26936, "story_teleplay": 38885 },
+          "year4":    { "story": 16020, "teleplay": 27744, "story_teleplay": 40051 }
+        }
+      ]
+    },
+
+    "other_than_npt": {
+      "label": "Other Than Network Prime Time (High Budget)",
+      "article": "13.B.7.a., b., c.",
+      "applies_to": "Syndication, basic cable Season 1, lower-budget streaming (Tier 2 SVOD). High budget thresholds: 15-min ≥$150K; 30-min ≥$215K; 60-min ≥$300K; 90-min ≥$500K; 120-min ≥$900K.",
+      "pilot_multiplier": 1.50,
+      "backup_script_multiplier": 1.15,
+      "lengths": [
+        {
+          "label": "15 min or less (≥$150K)",
+          "baseline": { "story": 4080, "teleplay": 7464, "story_teleplay": 10185 },
+          "year1":    { "story": 4141, "teleplay": 7576, "story_teleplay": 10338 },
+          "year2":    { "story": 4265, "teleplay": 7803, "story_teleplay": 10648 },
+          "year3":    { "story": 4393, "teleplay": 8037, "story_teleplay": 10967 },
+          "year4":    { "story": 4525, "teleplay": 8278, "story_teleplay": 11296 }
+        },
+        {
+          "label": "30 min or less (≥$215K)",
+          "baseline": { "story": 7464, "teleplay": 12121, "story_teleplay": 18657 },
+          "year1":    { "story": 7576, "teleplay": 12303, "story_teleplay": 18937 },
+          "year2":    { "story": 7803, "teleplay": 12672, "story_teleplay": 19505 },
+          "year3":    { "story": 8037, "teleplay": 13052, "story_teleplay": 20090 },
+          "year4":    { "story": 8278, "teleplay": 13444, "story_teleplay": 20693 }
+        },
+        {
+          "label": "60 min or less (≥$300K)",
+          "baseline": { "story": 13565, "teleplay": 23491, "story_teleplay": 33913 },
+          "year1":    { "story": 13768, "teleplay": 23843, "story_teleplay": 34422 },
+          "year2":    { "story": 14181, "teleplay": 24558, "story_teleplay": 35455 },
+          "year3":    { "story": 14606, "teleplay": 25295, "story_teleplay": 36519 },
+          "year4":    { "story": 15044, "teleplay": 26054, "story_teleplay": 37615 }
+        },
+        {
+          "label": "90 min or less (≥$500K)",
+          "baseline": { "story": 20387, "teleplay": 36132, "story_teleplay": 50965 },
+          "year1":    { "story": 20693, "teleplay": 36674, "story_teleplay": 51729 },
+          "year2":    { "story": 21314, "teleplay": 37774, "story_teleplay": 53281 },
+          "year3":    { "story": 21953, "teleplay": 38907, "story_teleplay": 54879 },
+          "year4":    { "story": 22612, "teleplay": 40074, "story_teleplay": 56525 }
+        },
+        {
+          "label": "120 min or less (≥$900K)",
+          "baseline": { "story": 26714, "teleplay": 47930, "story_teleplay": 66789 },
+          "year1":    { "story": 27115, "teleplay": 48649, "story_teleplay": 67791 },
+          "year2":    { "story": 27928, "teleplay": 50108, "story_teleplay": 69825 },
+          "year3":    { "story": 28766, "teleplay": 51611, "story_teleplay": 71920 },
+          "year4":    { "story": 29629, "teleplay": 53159, "story_teleplay": 74077 }
+        },
+        {
+          "label": "Per additional 30 min (over 120 min)",
+          "is_addon": true,
+          "baseline": { "story": 6327, "teleplay": 11796, "story_teleplay": 15820 },
+          "year1":    { "story": 6422, "teleplay": 11973, "story_teleplay": 16057 },
+          "year2":    { "story": 6615, "teleplay": 12332, "story_teleplay": 16539 },
+          "year3":    { "story": 6813, "teleplay": 12702, "story_teleplay": 17035 },
+          "year4":    { "story": 7017, "teleplay": 13083, "story_teleplay": 17546 }
+        }
+      ]
+    }
+  },
+
+  "weekly_rates": {
+
+    "writer_producer": {
+      "label": "Writer-Producer (Co-Producer and above)",
+      "article": "14.K.",
+      "note": "Applies to rooms for new seasons of series starting on or after December 10, 2023.",
+      "tiers": [
+        {
+          "label": "Week-to-week / up to 9 wks",
+          "baseline": 12122, "year1": 12304, "year2": 12673, "year3": 13053, "year4": 13445
+        },
+        {
+          "label": "10–19 week guarantee",
+          "baseline": 10102, "year1": 10253, "year2": 10561, "year3": 10878, "year4": 11204
+        },
+        {
+          "label": "20+ week guarantee",
+          "baseline": 9087, "year1": 9223, "year2": 9500, "year3": 9785, "year4": 10079
+        }
+      ]
+    },
+
+    "story_editor": {
+      "label": "Story Editor / Executive Story Editor",
+      "article": "14.K.",
+      "note": "Also applies to all hyphenates in rooms that started prior to December 10, 2023.",
+      "tiers": [
+        {
+          "label": "Week-to-week / up to 9 wks",
+          "baseline": 11067, "year1": 11233, "year2": 11570, "year3": 11917, "year4": 12275
+        },
+        {
+          "label": "10–19 week guarantee",
+          "baseline": 9224, "year1": 9362, "year2": 9643, "year3": 9932, "year4": 10230
+        },
+        {
+          "label": "20+ week guarantee",
+          "baseline": 8297, "year1": 8421, "year2": 8674, "year3": 8934, "year4": 9202
+        }
+      ]
+    },
+
+    "staff_writer": {
+      "label": "Staff Writer",
+      "article": "13.B.7.s.",
+      "note": "Staff writers must be paid separately for formats, bibles, stories, and teleplays in addition to weekly pay. Effective September 25, 2023.",
+      "tiers": [
+        {
+          "label": "Week-to-week / 6 of 6 wks",
+          "baseline": 5935, "year1": 6024, "year2": 6205, "year3": 6391, "year4": 6583
+        },
+        {
+          "label": "14 of 14 week guarantee",
+          "baseline": 5514, "year1": 5597, "year2": 5765, "year3": 5938, "year4": 6116
+        },
+        {
+          "label": "20 of 26 week guarantee",
+          "baseline": 5088, "year1": 5164, "year2": 5319, "year3": 5479, "year4": 5643
+        },
+        {
+          "label": "40 of 52 week guarantee",
+          "baseline": 4650, "year1": 4720, "year2": 4861, "year3": 5007, "year4": 5157
+        }
+      ]
+    },
+
+    "development_room": {
+      "label": "Development Room",
+      "article": "14.L. / 13.B.7.t.",
+      "note": "Pre-greenlit room. Minimum 3 writer-producers (including showrunner). Every writer guaranteed at least 10 consecutive weeks. Rates apply for guarantees up to 19 weeks. Dev room comp cannot be credited against episodic fees. Applies to contracts entered into on or after November 1, 2023.",
+      "tiers": [
+        {
+          "label": "Staff Writer",
+          "baseline": 7419, "year1": 7530, "year2": 7756, "year3": 7989, "year4": 8229
+        },
+        {
+          "label": "Story Editor / Exec Story Editor",
+          "baseline": 13835, "year1": 14042, "year2": 14463, "year3": 14897, "year4": 15344
+        },
+        {
+          "label": "Writer-Producer",
+          "baseline": 15152, "year1": 15379, "year2": 15840, "year3": 16315, "year4": 16804
+        }
+      ]
+    }
+  },
+
+  "rewrites_polishes": {
+
+    "rewrite_high_budget": {
+      "label": "Rewrite — High Budget",
+      "article": "13.B.7.h.(1)",
+      "lengths": [
+        { "label": "15 min or less",           "baseline": 4399,  "year1": 4465,  "year2": 4599,  "year3": 4737,  "year4": 4879  },
+        { "label": "30 min or less (over 15)",  "baseline": 7344,  "year1": 7454,  "year2": 7678,  "year3": 7908,  "year4": 8145  },
+        { "label": "60 min or less (over 45)",  "baseline": 13894, "year1": 14102, "year2": 14525, "year3": 14961, "year4": 15410 },
+        { "label": "90 min or less (over 75)",  "baseline": 20466, "year1": 20773, "year2": 21396, "year3": 22038, "year4": 22699 },
+        { "label": "120 min or less (over 90)", "baseline": 27036, "year1": 27442, "year2": 28265, "year3": 29113, "year4": 29986 }
+      ]
+    },
+
+    "polish_high_budget": {
+      "label": "Polish — High Budget",
+      "article": "13.B.7.h.(2)",
+      "lengths": [
+        { "label": "15 min or less",           "baseline": 2201,  "year1": 2234,  "year2": 2301,  "year3": 2370,  "year4": 2441  },
+        { "label": "30 min or less (over 15)",  "baseline": 3665,  "year1": 3720,  "year2": 3832,  "year3": 3947,  "year4": 4065  },
+        { "label": "60 min or less (over 45)",  "baseline": 6959,  "year1": 7063,  "year2": 7275,  "year3": 7493,  "year4": 7718  },
+        { "label": "90 min or less (over 75)",  "baseline": 10223, "year1": 10376, "year2": 10687, "year3": 11008, "year4": 11338 },
+        { "label": "120 min or less (over 90)", "baseline": 13516, "year1": 13719, "year2": 14131, "year3": 14555, "year4": 14992 }
+      ]
+    },
+
+    "format": {
+      "label": "Format Fee",
+      "article": "13.B.7.m.(1)",
+      "flag": "changed",
+      "flag_label": "+42% reset in 2026",
+      "note": "The jump from $14,118 to $20,000 in Year 1 is a negotiated reset, not a standard percentage increase. Escalates with general minimums thereafter.",
+      "baseline": 14118,
+      "year1": 20000,
+      "year2": 20600,
+      "year3": 21218,
+      "year4": 21855,
+      "rewrite": {
+        "baseline": 7059, "year1": 7165, "year2": 7380, "year3": 7601, "year4": 7829
+      },
+      "polish": {
+        "baseline": 3530, "year1": 3583, "year2": 3690, "year3": 3801, "year4": 3915
+      }
+    },
+
+    "page_one_rewrite": {
+      "label": "Page-One Rewrite",
+      "article": "13.A.1.a.(10)",
+      "flag": "new",
+      "flag_label": "New in 2026",
+      "note": "Applies only when the writer's contract specifically states the writer is being employed for a 'page-one rewrite.' Defined as revisions where the writer is directed to replace all or substantially all of an existing screenplay. Effective for contracts entered into on or after May 2, 2026.",
+      "high_budget": {
+        "baseline": null, "year1": 57500, "year2": 59225, "year3": 61002, "year4": 62832
+      },
+      "low_budget": {
+        "baseline": null, "year1": 31500, "year2": 32445, "year3": 33418, "year4": 34421
+      }
+    },
+
+    "bible_npt": {
+      "label": "Bible — Network Prime Time",
+      "article": "13.B.7.m.(2)",
+      "lengths": [
+        { "label": "Bible",                      "baseline": 71361, "year1": 72431, "year2": 74604, "year3": 76842, "year4": 79147 },
+        { "label": "Bible rewrite",              "baseline": 35679, "year1": 36214, "year2": 37300, "year3": 38419, "year4": 39572 },
+        { "label": "Bible polish",               "baseline": 17841, "year1": 18109, "year2": 18652, "year3": 19212, "year4": 19788 },
+        { "label": "+ per story line over 6",    "baseline": 7136,  "year1": 7243,  "year2": 7460,  "year3": 7684,  "year4": 7915  }
+      ]
+    },
+
+    "bible_non_npt": {
+      "label": "Bible — Non-Network / Non-Prime Time",
+      "article": "13.B.7.m.(2)",
+      "lengths": [
+        { "label": "Bible",                      "baseline": 57089, "year1": 57955, "year2": 59694, "year3": 61485, "year4": 63329 },
+        { "label": "Bible rewrite",              "baseline": 28543, "year1": 28971, "year2": 29840, "year3": 30735, "year4": 31657 },
+        { "label": "Bible polish",               "baseline": 14273, "year1": 14487, "year2": 14922, "year3": 15370, "year4": 15831 },
+        { "label": "+ per story line over 6",    "baseline": 5709,  "year1": 5795,  "year2": 5969,  "year3": 6148,  "year4": 6332  }
+      ]
+    }
+  },
+
+  "program_fees": {
+    "label": "Program Fees",
+    "article": "14.G.",
+    "note": "Applies only to network (ABC, CBS, Fox, NBC) prime time episodic series. Maximum 3 program fees per episode total, split among eligible writers if more than 3 eligible.",
+    "lengths": [
+      { "label": "30-minute program", "baseline": 1247, "year1": 1266, "year2": 1304, "year3": 1343, "year4": 1383 },
+      { "label": "60-minute program", "baseline": 1651, "year1": 1676, "year2": 1726, "year3": 1778, "year4": 1831 },
+      { "label": "90-minute or longer","baseline": 2062, "year1": 2093, "year2": 2156, "year3": 2221, "year4": 2287 }
+    ]
+  },
+
+  "span_protection": {
+    "label": "Span Protection — Exemption Thresholds",
+    "article": "14.K.2.",
+    "note": "Episodic fee for the season must meet or exceed these thresholds to be exempt from span. Company may not make additional payments solely to exempt a writer from span eligibility (contracts from May 2, 2021 onward). Applies when full season order is ≤14 episodes (streaming/cable) or ≤12 episodes (broadcast).",
+    "thresholds": [
+      {
+        "label": "Non-cable / non-AVOD (contracts from 12/1/23+)",
+        "flag": "changed",
+        "flag_label": "↑ to $475K effective Y2",
+        "baseline": 450000, "year1": 450000, "year2": 475000, "year3": 475000, "year4": 475000,
+        "note": "Increase to $475,000 effective for new contracts entered into on or after May 2, 2027 (Year 2 of 2026 MBA)."
+      },
+      {
+        "label": "Non-cable (pre-12/1/23 contracts)",
+        "baseline": 400000, "year1": 400000, "year2": 400000, "year3": 400000, "year4": 400000
+      },
+      {
+        "label": "Basic cable",
+        "baseline": 375000, "year1": 375000, "year2": 375000, "year3": 375000, "year4": 375000
+      },
+      {
+        "label": "High Budget AVOD",
+        "baseline": 375000, "year1": 375000, "year2": 375000, "year3": 375000, "year4": 375000
+      }
+    ]
+  },
+
+  "hp_contributions": {
+    "label": "Health & Pension Contributions",
+    "article": "17.B. / 17.C.",
+    "note": "Rates effective as of dates shown. Health Fund rate increase from 13% to 16.25% is the largest single-deal increase in the Health Fund's history.",
+    "pension": {
+      "standard_rate": 11.25,
+      "pilots_s1_rate": 9.75,
+      "note": "Pilots and first season of any ½-hour or 1-hour series: 9.75%. All other employment: 11.25%. The 2026 MBA expanded the 9.75% rate to ½-hour series Season 1 (previously only applied to 1-hour)."
+    },
+    "health": {
+      "rates": [
+        { "label": "thru 5/1/26 (2023 MBA Y3)", "rate": 13.00 },
+        { "label": "5/2/26 (2026 Y1)",           "rate": 16.25, "flag": "changed", "flag_label": "+3.25 pts" },
+        { "label": "5/2/27 (2026 Y2)",           "rate": 16.75 }
+      ],
+      "note": "Rate stays at 16.75% for Years 3 and 4 (no further scheduled increases to health contribution rate)."
+    },
+    "paid_parental_leave": {
+      "rate_prior": 0.50,
+      "rate_2026": 0.25,
+      "note": "Reduced from 0.5% to 0.25% effective May 2026. Paid directly to the Writers Guild-Industry Health Fund."
+    },
+    "health_caps": {
+      "note": "Health Fund contributions only calculated on compensation up to these caps.",
+      "screen": {
+        "prior": 250000,
+        "year1_2026": 325000,
+        "year2_2027": 375000,
+        "year3_2028": 400000
+      },
+      "pilots_half_hour": {
+        "prior": 170000,
+        "year1_2026": 200000,
+        "year3_2028": 225000
+      },
+      "pilots_one_hour": {
+        "prior": 225000,
+        "year1_2026": 270000,
+        "year3_2028": 300000
+      },
+      "overall_deals": {
+        "prior": 275000,
+        "year1_2026": 325000,
+        "year2_2027": 375000,
+        "year3_2028": 400000
+      }
+    },
+    "diversion_right": {
+      "note": "WGA has right to divert up to 0.5% from certain minimums to Pension Plan in Year 3 (effective 5/2/28) and/or Year 4 (effective 5/2/29) if actuary projects Pension Plan will not remain in Green Zone for 10 years. Guild must notify AMPTP by December 15 of the prior year. If diversion elected, effective minimum increases in those years reduce from 3.0% to as low as 2.5%."
+    }
+  }
+};
+const EMBEDDED_RULES = {
+  "_meta": {
+    "note": "All rule descriptions sourced from 2026 WGA MBA MOA and 2023 MBA. Non-numeric content. Update this file when rule language changes in a new agreement.",
+    "last_updated": "June 2026"
+  },
+
+  "writers_room_staffing": {
+
+    "minimum_staff_size": {
+      "label": "Minimum Staff Size (Post-Greenlit Room)",
+      "article": "14.M. / 13.B.7.s.(4)",
+      "trigger": "Company must convene a writers room after a season order, unless a single writer is engaged to write all episodes.",
+      "effective": "New seasons where literary material for first episode is written on or after December 1, 2023.",
+      "table": [
+        { "episodes": "1–6",    "min_writers": 3, "min_writer_producers": 3 },
+        { "episodes": "7–12",   "min_writers": 5, "min_writer_producers": 3 },
+        { "episodes": "13+",    "min_writers": 6, "min_writer_producers": 3 }
+      ],
+      "guarantee": "Minimum number of writers must be guaranteed at least 20 weeks or the entire duration of the post-greenlit room, whichever is shorter.",
+      "dev_room_continuity": "If there was a development room, the two writer-producers who worked in the dev room must be hired for the writers room if they are available."
+    },
+
+    "development_room": {
+      "label": "Development Room (Pre-Greenlit)",
+      "article": "14.L. / 13.B.7.t.",
+      "definition": "A development room is a room consisting of 3 or more writers convened before the Company has made or obtained a firm commitment for the production, exhibition, or distribution of a season of a series, serial, or multi-part closed-end series.",
+      "requirements": [
+        "Minimum staff: 3 writer-producers (including the showrunner)",
+        "Every writer guaranteed at least 10 consecutive weeks of employment",
+        "Rates in wga_rates.json apply for guarantees up to 19 weeks",
+        "For guarantees of 20+ weeks, development room is treated as a regular writers room",
+        "Development room compensation cannot be credited against episodic fees or other series compensation"
+      ],
+      "effective_rates": "Contracts entered into on or after November 1, 2023.",
+      "effective_staffing": "New seasons where literary material for first episode is written on or after December 1, 2023."
+    },
+
+    "writers_in_production": {
+      "label": "Writers in Production",
+      "article": "Appendix B, Para. D.4. / New Media Sideletter, Para. 4.d.(5)",
+      "flag": "changed",
+      "flag_label": "Updated 2026",
+      "effective": "Rooms opening on or after January 1, 2027 for new seasons. The 2023 MBA applies to all other rooms.",
+      "applies_to": "Single-camera series/serials produced principally for pay television (including HBSVOD) and multi-part closed-end series. Production must occur exclusively within US and/or Canada.",
+      "trigger_2026": "In the event that there is not more than 3 weeks of overlap between the writers room and production (changed from the prior 'following closure of writers room' trigger).",
+      "requirements": [
+        "Showrunner (as defined in Article 14.L.) must be engaged",
+        "At least 2 writers who were employed under Article 14.K. (other than story editors/executive story editors) in the writers room of that series must be engaged on production",
+        "Each of the 2 required writers must be employed for at least 20 consecutive weeks during production, but not to exceed the production period",
+        "Production includes the period prior to wrap of principal photography and may include pre-production"
+      ],
+      "overlap_credit": "When the writers room overlaps with production by 3 weeks or less, the overlap period will be credited against the minimum 20-week periods during production.",
+      "selection": "Showrunner selects the 2 writers, subject to Company approval. Showrunner has discretion as to timing of each writer's assignment.",
+      "splitting_option": "At Showrunner's option, each minimum staffing position (20 weeks) may be satisfied by employing multiple writers during production for a combined total of at least 20 weeks or the duration of production, whichever is less.",
+      "examples": [
+        "30-week production: Writer X (10 wks) + Writer Y (5 wks) + Writer Z (5 wks) satisfies position 1; Writer A (10 wks) + Writer B (10 wks) satisfies position 2.",
+        "16-week production: Writer X (10 wks) + Writer Y (6 wks) satisfies position 1; Writer A (16 wks) satisfies position 2.",
+        "24-week production with 3-week overlap: Writer X (5 wks) + Writer Y (12 wks) satisfies position 1; Writer A (17 wks) satisfies position 2 — overlap credited."
+      ],
+      "exclusions": "Does not apply to 'series' described in Article 14.J. (one-time programs including MOWs, or development deals for specific TV programs)."
+    }
+  },
+
+  "if_come_deals": {
+    "label": "If/Come Pilot Deals",
+    "article": "13.B.13. (new)",
+    "flag": "new",
+    "flag_label": "New in 2026",
+    "effective": "Contracts entered into on or after January 1, 2027.",
+    "definition": "An 'if/come pilot agreement' is an agreement with a writer for the writing or purchase of a pilot script (which may also include future writing services on a series based on the pilot) that is conditioned on securing network or other buyer/licensee interest or otherwise obtaining a development commitment for the pilot script.",
+    "requirements": [
+      "Writer shall not be exclusive to the Company under an if/come agreement",
+      "Company is in 'no position' until it has paid the writer for the first writing step (i.e., 10% of the agreed compensation for commencement of writing the pilot script) or purchased the pilot script"
+    ],
+    "note": "Prior to this provision, if/come deals could impose exclusivity or place writers 'on hold' without payment. This change takes effect January 1, 2027 — not May 2, 2026 with the rest of the MBA."
+  },
+
+  "ai_provisions": {
+    "label": "Generative Artificial Intelligence (GAI)",
+    "article": "72",
+    "flag": "changed",
+    "flag_label": "New obligations in 2026",
+    "from_2023_unchanged": [
+      "Company may not use GAI to write or rewrite literary material, and may not require a writer to rewrite literary material written by GAI",
+      "Writer may not be required to accept GAI-generated material as a writing assignment",
+      "If Company sends a writer GAI-generated material, the writer may incorporate, modify, or discard it without any obligation, and this use does not constitute a writing credit",
+      "Literary material written by a writer does not lose its status as writer-authored material because the writer used GAI as a tool in writing it",
+      "Company must disclose to writer if any material provided to them was generated by GAI",
+      "WGA-covered work cannot be used to train AI without the Guild's consent (collective bargaining right)"
+    ],
+    "new_in_2026": [
+      {
+        "requirement": "Semi-annual meetings",
+        "detail": "Each Company must meet with the Guild at least twice per year during the term of the agreement, at the Guild's request and subject to appropriate confidentiality agreements, to discuss and review information related to the Company's use and intended use of GAI in motion picture development and production."
+      },
+      {
+        "requirement": "GAI licensing notice",
+        "detail": "If a Company grants a license to a non-affiliated third party — for compensation paid to the Company — for the use of literary material covered by this Agreement to train a public-facing commercially available GAI system for the purpose of creating new outputs (a 'GAI License'), the Company must give written notice to the Guild. At the Guild's request, the Company must meet to discuss the GAI License, including any remuneration for writers, subject to appropriate confidentiality agreements."
+      }
+    ],
+    "preservation": "This Article does not waive any right of the Guild under the National Labor Relations Act, including the right to seek information necessary and relevant to the administration and enforcement of this Article. It also does not waive any right of a Company under the NLRA."
+  },
+
+  "credits": {
+    "label": "Writing Credits",
+    "article": "Television Schedule A",
+    "note": "Credit determination is governed by Television Schedule A of the 2023 MBA (unchanged in 2026). The following is a summary — consult the full MBA for arbitration procedures.",
+
+    "standard_credits": [
+      { "credit": "Written by", "usage": "Writer wrote both story and teleplay with no other credited writers" },
+      { "credit": "Story by", "usage": "Writer contributed story only; another writer wrote the teleplay" },
+      { "credit": "Teleplay by", "usage": "Writer wrote the teleplay; another writer has Story by credit" },
+      { "credit": "Written for Television by", "usage": "Equivalent to 'Written by' for television" },
+      { "credit": "Television Story by", "usage": "Equivalent to 'Story by' for television" }
+    ],
+
+    "teleplay_only_residuals": {
+      "label": "Teleplay by / Written for Television by — Residual Upgrade",
+      "flag": "new",
+      "flag_label": "New in 2026",
+      "detail": "When a writer receives 'Teleplay by' or 'Written for Television by' credit on an episode with no 'Story by' or 'Television Story by' credit, that writer receives 100% of the minimum story and teleplay residual compensation (previously only the teleplay portion). Results in a 44–54% increase in residual amount depending on episode length."
+    },
+
+    "credit_parity_streaming": {
+      "label": "Credit Visibility on Streaming Platforms",
+      "flag": "new",
+      "flag_label": "New in 2026",
+      "detail": "During the term of the 2026 MBA, upon request of the WGA, a Company related to or affiliated with a streaming platform must facilitate a conversation about identifying writer(s) of motion pictures on that streaming platform's menus and tiles."
+    },
+
+    "electronic_copies": {
+      "label": "Electronic Copies of Produced Material",
+      "flag": "changed",
+      "flag_label": "Updated 2026",
+      "detail": "Upon request, the Company must furnish the credited writer(s) of a television motion picture, at no cost, after the first exhibition of the episode, a digitally watermarked electronic copy of the final 'air' version of that motion picture without commercials. (Prior requirement was for a physical DVD/VHS copy.)"
+    },
+
+    "separated_rights": {
+      "label": "Separated Rights",
+      "article": "16.B.",
+      "note": "Separated rights give the credited writer certain continuing rights in literary material they created, including sequel rights, remake rights, and publication rights. Governed by Article 16.B. of the 2023 MBA (unchanged in 2026). See full MBA for qualification criteria."
+    }
+  },
+
+  "svod_residuals": {
+    "label": "High Budget SVOD Residual Structure",
+    "article": "Sideletter on New Media, Para. 4.e.",
+    "note": "This is a summary of the residual framework. The full calculation requires the residual base, the applicable percentage for the period of use, and the subscriber factor.",
+
+    "initial_comp_window": "Initial compensation covers 90 days of use worldwide on the platform (including affiliated foreign platforms), commencing on first availability.",
+
+    "domestic_residuals": {
+      "label": "Domestic SVOD Residuals",
+      "trigger": "First exhibition year after the 90-day window, and each year of domestic use thereafter.",
+      "calculation": "Residual = Residual Base × Applicable Percentage for Period × Subscriber Factor",
+      "bases_note": "Residual bases are set per episode at time of writing and apply in perpetuity. See wga_rates.json for base amounts by episode length and year written.",
+      "base_increases": {
+        "flag": "changed",
+        "flag_label": "Increased 2026",
+        "detail": "Residual bases increase 2.5% effective for programs where literary material is written on or after May 2, 2027, and another 2.5% for programs written on or after May 2, 2029."
+      }
+    },
+
+    "foreign_residuals": {
+      "label": "Foreign SVOD Residuals — Subscriber Tiers",
+      "subscriber_tiers": [
+        { "tier": 1, "foreign_subscribers": "Fewer than 20 million",           "factor": "47%"  },
+        { "tier": 2, "foreign_subscribers": "20 million to 45 million",         "factor": "60%"  },
+        { "tier": 3, "foreign_subscribers": "More than 45M but fewer than 75M", "factor": "75%"  },
+        { "tier": 4, "foreign_subscribers": "75 million or more",               "factor": "95%", "flag": "changed", "flag_label": "↑ from 90% in 2026" }
+      ],
+      "tier4_grandfathering": "Tier 4 at 95% does not apply to any program or episode for which literary material was written prior to May 2, 2026. Those programs retain 90% as provided in the 2023 MBA.",
+      "platforms_note": "Tier 4 applies to Netflix, Amazon, Disney+ (for internationally distributed programs), and Hulu where programs are released internationally on Disney+. HBO Max pays 1.2% of relevant license fees outside the US instead of fixed HBSVOD residual. Peacock is domestic-only."
+    },
+
+    "performance_metric_bonus": {
+      "label": "Performance-Metric Bonus",
+      "trigger": "If viewership metric is met (20% of a service's domestic subscribers view the program within 90 days of initial availability).",
+      "bonus_rate": {
+        "before_jan_2027": "50% of the applicable fixed HBSVOD residual (domestic and foreign)",
+        "on_or_after_jan_2027": "75% of the applicable fixed HBSVOD residual (domestic and foreign)",
+        "flag": "changed",
+        "flag_label": "50% → 75% for content released Jan 1, 2027+"
+      },
+      "payment_timing": "Due 60 days after end of calendar quarter in which the 90-day measuring period is complete."
+    }
+  },
+
+  "contingent_compensation": {
+    "label": "Contingent Compensation Overview",
+    "note": "WGA contingent compensation comes in several forms. This section summarizes the key categories for high-budget scripted TV.",
+
+    "residuals_svod": "See svod_residuals section above.",
+
+    "sequel_payments": {
+      "label": "Sequel Payments",
+      "article": "16.B.2.a.",
+      "note": "Credited writer(s) of a television program are entitled to sequel payments when a subsequent program is produced using the same characters or format. Rates are set as a percentage of the applicable minimum and escalate with minimums."
+    },
+
+    "character_payments": {
+      "label": "Character Payments",
+      "article": "15.B.14.h.",
+      "note": "Credited writer who created a recurring character is entitled to payments when that character appears in subsequent programs. Governed by Article 15.B.14.h. of the 2023 MBA."
+    },
+
+    "reuse_fees": {
+      "label": "Basic Cable Reuse Fee (Hitchcock Formula)",
+      "detail": "For dramatic programs produced for basic cable: fee equal to 120% of the difference between the applicable NPT minimum and the OTNPT minimum. 25% to credited story writer(s), 75% to credited teleplay writer(s). If writer receives 'Written by,' 'Teleplay by,' or 'Written for Television by' credit with no Story credit, writer receives 100% of the fee."
+    }
+  },
+
+  "guaranteed_second_step": {
+    "label": "Guaranteed Second Step",
+    "article": "13.A.1.c.",
+    "flag": "changed",
+    "flag_label": "Threshold raised to 225% in 2026",
+    "rule": "When a Company employs a writer to write the first draft of a screenplay (including or excluding treatment), or purchases a screenplay from a professional writer at 225% or less of the applicable minimum compensation, the Company must employ that writer to write a rewrite at no less than the applicable rewrite minimum.",
+    "threshold_history": "Threshold was 200% in the 2023 MBA. Raised to 225% in 2026.",
+    "exception": "If the writer is unable to perform the rewrite, no rewrite compensation is owed and Company may engage another writer."
+  },
+
+  "showrunner_training": {
+    "label": "Showrunner Training Program",
+    "article": "66",
+    "funding": {
+      "on_ratification": 250000,
+      "year2_may_2027": 275000,
+      "year3": 275000,
+      "year4": 275000
+    },
+    "note": "Annual funding increased from $250,000 to $275,000 starting May 2, 2027. Supports WGAW and WGAE programs. Program provides training to episodic writers also employed in additional capacities (hyphenates) to develop showrunner/EP skill sets."
+  }
+};
+// ============================================================
+// END DATA SECTION
+// ============================================================
+</script>
+<script>
+let RATES = null;
+let RULES = null;
+
+function fmt(n) {
+  if (n === null || n === undefined) return '—';
+  return '$' + Number(n).toLocaleString();
+}
+function fmtPct(n) { return n + '%'; }
+
+function flagHTML(flag, label) {
+  if (!flag) return '';
+  return `<span class="flag flag-${flag}">${label}</span>`;
+}
+
+function buildRateTable(lengths, showBaseline = true) {
+  let html = '<table>';
+  html += `<thead><tr>
+    <th style="width:200px">Category</th>
+    ${showBaseline ? `<th>2023 Y3 Baseline<br><span style="font-weight:400;font-size:10px">thru 5/1/26</span></th>` : ''}
+    <th>2026 Y1<br><span style="font-weight:400;font-size:10px">5/2/26–5/1/27</span></th>
+    <th>2027 Y2<br><span style="font-weight:400;font-size:10px">5/2/27–5/1/28</span></th>
+    <th>2028 Y3 ⚠<br><span style="font-weight:400;font-size:10px">5/2/28–5/1/29</span></th>
+    <th>2029 Y4 ⚠<br><span style="font-weight:400;font-size:10px">5/2/29–5/1/30</span></th>
+  </tr></thead><tbody>`;
+
+  for (const row of lengths) {
+    if (row.is_group) {
+      html += `<tr class="row-group"><td colspan="${showBaseline ? 6 : 5}">${row.label}</td></tr>`;
+      continue;
+    }
+    // Story row
+    html += `<tr>
+      <td class="col-label" rowspan="3" style="border-right:0.5px solid var(--border)">${row.label}</td>
+      ${showBaseline ? `<td>${fmt(row.baseline.story)}</td>` : ''}
+      <td class="col-y1">${fmt(row.year1.story)}</td>
+      <td>${fmt(row.year2.story)}</td>
+      <td class="col-caution">${fmt(row.year3.story)}</td>
+      <td class="col-caution">${fmt(row.year4.story)}</td>
+    </tr>`;
+    html += `<tr>
+      ${showBaseline ? `<td>${fmt(row.baseline.teleplay)}</td>` : ''}
+      <td class="col-y1">${fmt(row.year1.teleplay)}</td>
+      <td>${fmt(row.year2.teleplay)}</td>
+      <td class="col-caution">${fmt(row.year3.teleplay)}</td>
+      <td class="col-caution">${fmt(row.year4.teleplay)}</td>
+    </tr>`;
+    html += `<tr style="border-bottom:1px solid var(--border)">
+      ${showBaseline ? `<td>${fmt(row.baseline.story_teleplay)}</td>` : ''}
+      <td class="col-y1">${fmt(row.year1.story_teleplay)}</td>
+      <td>${fmt(row.year2.story_teleplay)}</td>
+      <td class="col-caution">${fmt(row.year3.story_teleplay)}</td>
+      <td class="col-caution">${fmt(row.year4.story_teleplay)}</td>
+    </tr>`;
+  }
+  html += '</tbody></table>';
+
+  // Legend row
+  html += `<div style="padding:8px 14px;font-size:11px;color:var(--text-tertiary);background:var(--bg-secondary);border-top:0.5px solid var(--border)">
+    <span style="color:var(--accent);font-weight:600">Blue = current year (Y1)</span> &nbsp;·&nbsp;
+    <span style="color:var(--caution-text)">⚠ Years 3–4 subject to pension diversion (may reduce to 2.5%)</span> &nbsp;·&nbsp;
+    Each length block: Story / Teleplay / Story &amp; Teleplay
+  </div>`;
+
+  return html;
+}
+
+function buildWeeklyTable(tiers) {
+  let html = '<table><thead><tr><th style="width:220px">Guarantee</th>';
+  html += '<th>2023 Y3 Baseline<br><span style="font-weight:400;font-size:10px">thru 5/1/26</span></th>';
+  html += '<th>2026 Y1<br><span style="font-weight:400;font-size:10px">5/2/26–5/1/27</span></th>';
+  html += '<th>2027 Y2<br><span style="font-weight:400;font-size:10px">5/2/27–5/1/28</span></th>';
+  html += '<th>2028 Y3 ⚠<br><span style="font-weight:400;font-size:10px">5/2/28–5/1/29</span></th>';
+  html += '<th>2029 Y4 ⚠<br><span style="font-weight:400;font-size:10px">5/2/29–5/1/30</span></th>';
+  html += '</tr></thead><tbody>';
+  for (const t of tiers) {
+    html += `<tr>
+      <td class="col-label">${t.label}</td>
+      <td>${fmt(t.baseline)}/wk</td>
+      <td class="col-y1">${fmt(t.year1)}/wk</td>
+      <td>${fmt(t.year2)}/wk</td>
+      <td class="col-caution">${fmt(t.year3)}/wk</td>
+      <td class="col-caution">${fmt(t.year4)}/wk</td>
+    </tr>`;
+  }
+  html += '</tbody></table>';
+  return html;
+}
+
+function buildCard(title, subtitle, bodyHTML, note) {
+  return `<div class="card">
+    <div class="card-header">
+      <div class="card-title">${title}</div>
+      ${subtitle ? `<div class="card-sub">${subtitle}</div>` : ''}
+    </div>
+    <div class="card-body">${bodyHTML}</div>
+    ${note ? `<div style="padding:10px 16px;font-size:11.5px;color:var(--text-secondary);background:var(--bg-secondary);border-top:0.5px solid var(--border);line-height:1.6">${note}</div>` : ''}
+  </div>`;
+}
+
+function renderSVOD() {
+  const data = RATES.script_fees.high_budget_svod;
+  document.getElementById('svod-subtitle').textContent = data.applies_to;
+  document.getElementById('svod-disclaimer').innerHTML = `<strong>Budget thresholds determine which tier applies.</strong> ${data.tier1_note} | ${data.tier2_note} | Pilot = 150%; back-up script = 115%.`;
+
+  let html = '';
+  for (const tier of data.tiers) {
+    const flatLengths = tier.lengths;
+    const tableHTML = buildRateTable(flatLengths);
+    html += buildCard(tier.label, null, tableHTML, null);
+  }
+  document.getElementById('svod-content').innerHTML = html;
+}
+
+function renderNPT() {
+  const data = RATES.script_fees.network_prime_time;
+  document.getElementById('npt-subtitle').textContent = data.applies_to;
+  document.getElementById('npt-disclaimer').innerHTML = `<strong>Pilot = 150%</strong> of applicable minimum. <strong>Back-up script = 115%.</strong> Payment due within 7 days of delivery. Late payment accrues 1.5%/month interest.`;
+
+  const tableHTML = buildRateTable(data.lengths);
+  document.getElementById('npt-content').innerHTML = buildCard('Network Prime Time Script Fees', `Article ${data.article}`, tableHTML, 'Story installment = 30% of agreed comp. First draft teleplay = difference between story installment and 90% of minimum (or 40% of agreed comp, whichever greater). Final draft = balance.');
+}
+
+function renderCable() {
+  const data = RATES.script_fees.basic_cable_high_budget;
+  document.getElementById('cable-subtitle').textContent = data.applies_to;
+  const tableHTML = buildRateTable(data.lengths);
+  document.getElementById('cable-content').innerHTML =
+    buildCard('Basic Cable — High Budget (Season 2+)', `Article ${data.article}`, tableHTML,
+      `<strong>Season 1 uses OTNPT 60-min high budget rates</strong> — see Other Than NPT tab. Pilot = 150%. Back-up script = 115%.`);
+}
+
+function renderOTNPT() {
+  const data = RATES.script_fees.other_than_npt;
+  document.getElementById('otnpt-subtitle').textContent = data.applies_to;
+  const tableHTML = buildRateTable(data.lengths);
+  document.getElementById('otnpt-content').innerHTML =
+    buildCard('Other Than Network Prime Time — High Budget', `Article ${data.article}`, tableHTML, null);
+}
+
+function renderWeekly() {
+  const wp = RATES.weekly_rates.writer_producer;
+  const se = RATES.weekly_rates.story_editor;
+  const sw = RATES.weekly_rates.staff_writer;
+
+  let html = '';
+  html += buildCard(wp.label, `Article ${wp.article} — ${wp.note}`, buildWeeklyTable(wp.tiers), null);
+  html += buildCard(se.label, `Article ${se.article} — ${se.note}`, buildWeeklyTable(se.tiers), null);
+  html += buildCard(sw.label, `Article ${sw.article} — ${sw.note}`, buildWeeklyTable(sw.tiers),
+    'Staff writers must be paid <strong>separately</strong> for formats, bibles, stories, and teleplays in addition to weekly pay.');
+  document.getElementById('weekly-content').innerHTML = html;
+}
+
+function renderDevRoom() {
+  const data = RATES.weekly_rates.development_room;
+  const rules = RULES.writers_room_staffing.development_room;
+  document.getElementById('devroom-subtitle').textContent = rules.definition;
+
+  let html = buildCard(data.label, `Article ${data.article}`, buildWeeklyTable(data.tiers),
+    data.note);
+
+  html += `<div class="card">
+    <div class="card-header"><div class="card-title">Development Room Requirements</div></div>
+    <div class="card-body">`;
+  for (const req of rules.requirements) {
+    html += `<div class="rule-section" style="padding:10px 16px;border-bottom:0.5px solid var(--border)">
+      <span style="font-size:12.5px;color:var(--text-secondary)">→ ${req}</span>
+    </div>`;
+  }
+  html += `</div></div>`;
+
+  document.getElementById('devroom-content').innerHTML = html;
+}
+
+function renderStaffing() {
+  const data = RULES.writers_room_staffing.minimum_staff_size;
+
+  let html = `<div class="card">
+    <div class="card-header">
+      <div class="card-title">Minimum Staff Size — Post-Greenlit Room</div>
+      <div class="card-sub">Article ${data.article} · Effective: ${data.effective}</div>
+    </div>
+    <div class="card-body">
+    <table>
+      <thead><tr><th>Episode count</th><th>Min. total writers</th><th>Min. writer-producers</th></tr></thead>
+      <tbody>`;
+  for (const row of data.table) {
+    html += `<tr><td style="font-weight:500">${row.episodes} episodes</td><td class="col-y1" style="text-align:center;font-size:18px;font-weight:600">${row.min_writers}</td><td style="text-align:center;font-size:18px;font-weight:600">${row.min_writer_producers}</td></tr>`;
+  }
+  html += `</tbody></table></div>
+    <div style="padding:12px 16px;font-size:12px;color:var(--text-secondary);background:var(--bg-secondary);border-top:0.5px solid var(--border);line-height:1.7">
+      <strong>Guarantee:</strong> ${data.guarantee}<br>
+      <strong>Dev room continuity:</strong> ${data.dev_room_continuity}<br>
+      <strong>Trigger:</strong> ${data.trigger}
+    </div>
+  </div>`;
+
+  document.getElementById('staffing-content').innerHTML = html;
+}
+
+function renderProduction() {
+  const data = RULES.writers_room_staffing.writers_in_production;
+  document.getElementById('production-subtitle').textContent = data.applies_to;
+
+  let reqHTML = '';
+  for (const req of data.requirements) {
+    reqHTML += `<li>${req}</li>`;
+  }
+  let exHTML = '';
+  for (const ex of data.examples) {
+    exHTML += `<li>${ex}</li>`;
+  }
+
+  const html = `<div class="card">
+    <div class="card-header">
+      <div class="card-title">Writers in Production ${flagHTML(data.flag, data.flag_label)}</div>
+      <div class="card-sub">Article ${data.article} · Effective: ${data.effective}</div>
+    </div>
+    <div class="card-body">
+      <div class="rule-section">
+        <div class="rule-label">Trigger</div>
+        <div class="rule-text">${data.trigger_2026}</div>
+        <div class="rule-note" style="margin-top:8px;color:var(--changed-text);background:var(--changed-bg)">
+          <strong>2026 change:</strong> Prior trigger was "following closure of the writers room." New trigger is "not more than 3 weeks of overlap between writers room and production." This is meaningfully broader — it applies even when the writers room and production are running concurrently for up to 3 weeks.
+        </div>
+      </div>
+      <div class="rule-section">
+        <div class="rule-label">Requirements</div>
+        <ul class="rule-list">${reqHTML}</ul>
+      </div>
+      <div class="rule-section">
+        <div class="rule-label">Overlap credit</div>
+        <div class="rule-text">${data.overlap_credit}</div>
+      </div>
+      <div class="rule-section">
+        <div class="rule-label">Writer selection</div>
+        <div class="rule-text">${data.selection}</div>
+      </div>
+      <div class="rule-section">
+        <div class="rule-label">Splitting positions</div>
+        <div class="rule-text">${data.splitting_option}</div>
+      </div>
+      <div class="rule-section">
+        <div class="rule-label">Worked examples</div>
+        <ul class="rule-list">${exHTML}</ul>
+      </div>
+      <div class="rule-section">
+        <div class="rule-label">Exclusions</div>
+        <div class="rule-text">${data.exclusions}</div>
+      </div>
+    </div>
+  </div>`;
+  document.getElementById('production-content').innerHTML = html;
+}
+
+function renderRewPol() {
+  const rw = RATES.rewrites_polishes.rewrite_high_budget;
+  const po = RATES.rewrites_polishes.polish_high_budget;
+  const fmt_data = RATES.rewrites_polishes.format;
+  const p1 = RATES.rewrites_polishes.page_one_rewrite;
+  const bnpt = RATES.rewrites_polishes.bible_npt;
+  const bnnpt = RATES.rewrites_polishes.bible_non_npt;
+
+  function buildSimpleTable(lengths) {
+    let h = '<table><thead><tr><th style="width:200px">Length</th>';
+    h += '<th>2023 Y3<br><span style="font-weight:400;font-size:10px">Baseline</span></th>';
+    h += '<th>2026 Y1<br><span style="font-weight:400;font-size:10px">5/2/26–5/1/27</span></th>';
+    h += '<th>2027 Y2<br><span style="font-weight:400;font-size:10px">5/2/27–5/1/28</span></th>';
+    h += '<th>2028 Y3 ⚠<br><span style="font-weight:400;font-size:10px">5/2/28–5/1/29</span></th>';
+    h += '<th>2029 Y4 ⚠<br><span style="font-weight:400;font-size:10px">5/2/29–5/1/30</span></th>';
+    h += '</tr></thead><tbody>';
+    for (const row of lengths) {
+      h += `<tr>
+        <td class="col-label">${row.label}</td>
+        <td>${fmt(row.baseline)}</td>
+        <td class="col-y1">${fmt(row.year1)}</td>
+        <td>${fmt(row.year2)}</td>
+        <td class="col-caution">${fmt(row.year3)}</td>
+        <td class="col-caution">${fmt(row.year4)}</td>
+      </tr>`;
+    }
+    h += '</tbody></table>';
+    return h;
+  }
+
+  let html = '';
+  html += buildCard(rw.label, `Article ${rw.article}`, buildSimpleTable(rw.lengths), null);
+  html += buildCard(po.label, `Article ${po.article}`, buildSimpleTable(po.lengths), null);
+
+  // Format fee
+  const fmtTable = `<table><thead><tr><th style="width:200px">Category</th>
+    <th>2023 Y3 Baseline</th><th>2026 Y1</th><th>2027 Y2</th><th>2028 Y3 ⚠</th><th>2029 Y4 ⚠</th>
+  </tr></thead><tbody>
+    <tr><td class="col-label">Format</td><td>${fmt(fmt_data.baseline)}</td><td class="col-highlight">${fmt(fmt_data.year1)}</td><td>${fmt(fmt_data.year2)}</td><td class="col-caution">${fmt(fmt_data.year3)}</td><td class="col-caution">${fmt(fmt_data.year4)}</td></tr>
+    <tr><td class="col-label">Format rewrite</td><td>${fmt(fmt_data.rewrite.baseline)}</td><td class="col-y1">${fmt(fmt_data.rewrite.year1)}</td><td>${fmt(fmt_data.rewrite.year2)}</td><td class="col-caution">${fmt(fmt_data.rewrite.year3)}</td><td class="col-caution">${fmt(fmt_data.rewrite.year4)}</td></tr>
+    <tr><td class="col-label">Format polish</td><td>${fmt(fmt_data.polish.baseline)}</td><td class="col-y1">${fmt(fmt_data.polish.year1)}</td><td>${fmt(fmt_data.polish.year2)}</td><td class="col-caution">${fmt(fmt_data.polish.year3)}</td><td class="col-caution">${fmt(fmt_data.polish.year4)}</td></tr>
+  </tbody></table>`;
+  html += buildCard(`${fmt_data.label} ${flagHTML(fmt_data.flag, fmt_data.flag_label)}`, `Article ${fmt_data.article}`, fmtTable, fmt_data.note);
+
+  // Page-one rewrite
+  const p1Table = `<table><thead><tr><th style="width:200px">Budget</th>
+    <th>2023 Y3 Baseline</th><th>2026 Y1</th><th>2027 Y2</th><th>2028 Y3 ⚠</th><th>2029 Y4 ⚠</th>
+  </tr></thead><tbody>
+    <tr><td class="col-label">High budget (≥$5M)</td><td>—</td><td class="col-new">${fmt(p1.high_budget.year1)}</td><td>${fmt(p1.high_budget.year2)}</td><td class="col-caution">${fmt(p1.high_budget.year3)}</td><td class="col-caution">${fmt(p1.high_budget.year4)}</td></tr>
+    <tr><td class="col-label">Low budget (&lt;$5M)</td><td>—</td><td class="col-new">${fmt(p1.low_budget.year1)}</td><td>${fmt(p1.low_budget.year2)}</td><td class="col-caution">${fmt(p1.low_budget.year3)}</td><td class="col-caution">${fmt(p1.low_budget.year4)}</td></tr>
+  </tbody></table>`;
+  html += buildCard(`${p1.label} ${flagHTML(p1.flag, p1.flag_label)}`, `Article ${p1.article}`, p1Table, p1.note);
+
+  html += buildCard(bnpt.label, `Article ${bnpt.article}`, buildSimpleTable(bnpt.lengths), null);
+  html += buildCard(bnnpt.label, `Article ${bnnpt.article}`, buildSimpleTable(bnnpt.lengths), null);
+
+  document.getElementById('rewpol-content').innerHTML = html;
+}
+
+function renderPgmFees() {
+  const pg = RATES.program_fees;
+  const sp = RATES.span_protection;
+
+  function buildPgmTable() {
+    let h = '<table><thead><tr><th style="width:200px">Program length</th>';
+    h += '<th>2023 Y3 Baseline</th><th>2026 Y1</th><th>2027 Y2</th><th>2028 Y3 ⚠</th><th>2029 Y4 ⚠</th>';
+    h += '</tr></thead><tbody>';
+    for (const row of pg.lengths) {
+      h += `<tr><td class="col-label">${row.label}</td>
+        <td>${fmt(row.baseline)}</td><td class="col-y1">${fmt(row.year1)}</td>
+        <td>${fmt(row.year2)}</td><td class="col-caution">${fmt(row.year3)}</td><td class="col-caution">${fmt(row.year4)}</td>
+      </tr>`;
+    }
+    h += '</tbody></table>';
+    return h;
+  }
+
+  function buildSpanTable() {
+    let h = '<table><thead><tr><th style="width:240px">Contract type</th>';
+    h += '<th>2023 Y3 Baseline</th><th>2026 Y1</th><th>2027 Y2</th><th>2028 Y3</th><th>2029 Y4</th>';
+    h += '</tr></thead><tbody>';
+    for (const row of sp.thresholds) {
+      const f = row.flag ? flagHTML(row.flag, row.flag_label) : '';
+      h += `<tr><td class="col-label">${row.label}${f}</td>
+        <td>${fmt(row.baseline)}</td>
+        <td class="${row.year2 !== row.year1 ? 'col-y1' : ''}">${fmt(row.year1)}</td>
+        <td class="${row.year2 !== row.year1 ? 'col-highlight' : ''}">${fmt(row.year2)}</td>
+        <td>${fmt(row.year3)}</td><td>${fmt(row.year4)}</td>
+      </tr>`;
+    }
+    h += '</tbody></table>';
+    return h;
+  }
+
+  let html = buildCard(pg.label, `Article ${pg.article}`, buildPgmTable(), pg.note);
+  html += buildCard(sp.label, `Article ${sp.article}`, buildSpanTable(), sp.note);
+  document.getElementById('pgmfees-content').innerHTML = html;
+}
+
+function renderResiduals() {
+  const data = RULES.svod_residuals;
+  const tiers = data.foreign_residuals.subscriber_tiers;
+  const pmb = data.performance_metric_bonus;
+
+  let tierHTML = '<table><thead><tr><th>Tier</th><th>Foreign subscribers</th><th>Subscriber factor</th><th>Platforms</th></tr></thead><tbody>';
+  const platforms = {1:'Apple TV+, smaller platforms',2:'Paramount+',3:'Peacock (foreign subs)',4:'Netflix, Amazon, Disney+, Hulu (intl)'};
+  for (const t of tiers) {
+    const f = t.flag ? flagHTML(t.flag, t.flag_label) : '';
+    tierHTML += `<tr>
+      <td style="font-weight:600;text-align:center">${t.tier}</td>
+      <td class="col-label">${t.foreign_subscribers}</td>
+      <td class="${t.tier === 4 ? 'col-y1' : ''}" style="text-align:center;font-weight:600">${t.factor} ${f}</td>
+      <td style="font-size:11px;color:var(--text-tertiary)">${platforms[t.tier]||''}</td>
+    </tr>`;
+  }
+  tierHTML += '</tbody></table>';
+
+  let html = `<div class="card">
+    <div class="card-header"><div class="card-title">Overview</div></div>
+    <div class="card-body">
+      <div class="rule-section"><div class="rule-text">${data.initial_comp_window}</div></div>
+      <div class="rule-section">
+        <div class="rule-label">Domestic residual base increases ${flagHTML('changed','Updated 2026')}</div>
+        <div class="rule-text">${data.domestic_residuals.base_increases.detail}</div>
+      </div>
+      <div class="rule-section">
+        <div class="rule-label">Calculation formula</div>
+        <div class="rule-text">${data.domestic_residuals.calculation}</div>
+      </div>
+    </div>
+  </div>`;
+
+  html += buildCard(`Foreign SVOD Residuals — Subscriber Tiers ${flagHTML('changed','Tier 4 updated')}`, null, tierHTML, data.foreign_residuals.tier4_grandfathering + ' ' + data.foreign_residuals.platforms_note);
+
+  html += `<div class="card">
+    <div class="card-header"><div class="card-title">Performance-Metric Bonus ${flagHTML('changed','50% → 75% in 2026')}</div></div>
+    <div class="card-body">
+      <div class="rule-section"><div class="rule-label">Trigger</div><div class="rule-text">${pmb.trigger}</div></div>
+      <div class="rule-section">
+        <div class="rule-label">Bonus amount</div>
+        <div class="rule-text">
+          <strong>Before Jan 1, 2027:</strong> ${pmb.bonus_rate.before_jan_2027}<br>
+          <strong>Jan 1, 2027 and after:</strong> <span style="color:var(--new-text);font-weight:500">${pmb.bonus_rate.on_or_after_jan_2027}</span>
+        </div>
+      </div>
+      <div class="rule-section"><div class="rule-label">Payment timing</div><div class="rule-text">${pmb.payment_timing}</div></div>
+    </div>
+  </div>`;
+
+  document.getElementById('residuals-content').innerHTML = html;
+}
+
+function renderHP() {
+  const data = RATES.hp_contributions;
+  const caps = data.health_caps;
+
+  const capTableHTML = `<div class="cap-grid">
+    <div class="cap-header">Category</div>
+    <div class="cap-header">Prior (thru 5/1/26)</div>
+    <div class="cap-header" style="color:var(--accent)">2026 Y1</div>
+    <div class="cap-header">2027 Y2</div>
+    <div class="cap-header">2028 Y3+</div>
+    <div class="cap-cell">Screen</div>
+    <div class="cap-cell">${fmt(caps.screen.prior)}</div>
+    <div class="cap-cell cap-cell-highlight">${fmt(caps.screen.year1_2026)}</div>
+    <div class="cap-cell">${fmt(caps.screen.year2_2027)}</div>
+    <div class="cap-cell">${fmt(caps.screen.year3_2028)}</div>
+    <div class="cap-cell">Pilots — ½ hr</div>
+    <div class="cap-cell">${fmt(caps.pilots_half_hour.prior)}</div>
+    <div class="cap-cell cap-cell-highlight">${fmt(caps.pilots_half_hour.year1_2026)}</div>
+    <div class="cap-cell">—</div>
+    <div class="cap-cell">${fmt(caps.pilots_half_hour.year3_2028)}</div>
+    <div class="cap-cell">Pilots — 1 hr</div>
+    <div class="cap-cell">${fmt(caps.pilots_one_hour.prior)}</div>
+    <div class="cap-cell cap-cell-highlight">${fmt(caps.pilots_one_hour.year1_2026)}</div>
+    <div class="cap-cell">—</div>
+    <div class="cap-cell">${fmt(caps.pilots_one_hour.year3_2028)}</div>
+    <div class="cap-cell">Overall deals</div>
+    <div class="cap-cell">${fmt(caps.overall_deals.prior)}</div>
+    <div class="cap-cell cap-cell-highlight">${fmt(caps.overall_deals.year1_2026)}</div>
+    <div class="cap-cell">${fmt(caps.overall_deals.year2_2027)}</div>
+    <div class="cap-cell">${fmt(caps.overall_deals.year3_2028)}</div>
+  </div>`;
+
+  const ratesHTML = `<div class="hp-grid">
+    <div class="hp-cell"><div class="hp-label">Pension — standard</div><div class="hp-value">${fmtPct(data.pension.standard_rate)}</div><div class="hp-sub">All employment except pilots/S1</div></div>
+    <div class="hp-cell"><div class="hp-label">Pension — pilots & S1</div><div class="hp-value">${fmtPct(data.pension.pilots_s1_rate)}</div><div class="hp-sub">½-hr and 1-hr series S1 (expanded in 2026)</div></div>
+  </div>
+  <table><thead><tr><th>Period</th><th>Health Fund rate</th></tr></thead><tbody>
+    ${data.health.rates.map(r => `<tr><td class="col-label">${r.label}</td><td class="${r.flag ? 'col-highlight' : 'col-y1'}" style="text-align:right;font-weight:600">${fmtPct(r.rate)} ${r.flag ? flagHTML(r.flag, r.flag_label) : ''}</td></tr>`).join('')}
+    <tr><td class="col-label">5/2/28–5/1/30 (Y3–Y4)</td><td class="col-y1" style="text-align:right;font-weight:600">16.75%</td></tr>
+  </tbody></table>
+  <div style="padding:10px 14px;font-size:11.5px;color:var(--text-secondary);border-top:0.5px solid var(--border);line-height:1.6">${data.health.note}</div>`;
+
+  let html = buildCard('Pension & Health Contribution Rates', null, ratesHTML, null);
+  html += buildCard('Health Fund Contribution Caps', caps.note, capTableHTML, null);
+  html += `<div class="card"><div class="card-header"><div class="card-title">Pension Diversion Right</div></div><div class="card-body"><div class="rule-section"><div class="rule-text">${data.diversion_right.note}</div></div></div></div>`;
+  html += `<div class="card"><div class="card-header"><div class="card-title">Paid Parental Leave Fund</div></div><div class="card-body"><div class="rule-section">
+    <div class="rule-text">Contribution rate reduced from ${fmtPct(data.paid_parental_leave.rate_prior)} to ${fmtPct(data.paid_parental_leave.rate_2026)} effective May 2026. ${data.paid_parental_leave.note}</div>
+  </div></div></div>`;
+
+  document.getElementById('hp-content').innerHTML = html;
+}
+
+function renderAI() {
+  const data = RULES.ai_provisions;
+  document.getElementById('ai-subtitle').textContent = `Article ${data.article} — protections from 2023 MBA carry forward unchanged; 2026 adds new company obligations.`;
+
+  let existHTML = '<ul class="rule-list">';
+  for (const item of data.from_2023_unchanged) existHTML += `<li>${item}</li>`;
+  existHTML += '</ul>';
+
+  let newHTML = '';
+  for (const item of data.new_in_2026) {
+    newHTML += `<div class="rule-section">
+      <div class="rule-label">${item.requirement}</div>
+      <div class="rule-text">${item.detail}</div>
+    </div>`;
+  }
+
+  const html = `
+    <div class="card">
+      <div class="card-header"><div class="card-title">Protections carried forward from 2023 MBA (unchanged)</div></div>
+      <div class="card-body"><div class="rule-section">${existHTML}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">New obligations added in 2026 ${flagHTML('new','New in 2026')}</div></div>
+      <div class="card-body">${newHTML}</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Preservation of rights</div></div>
+      <div class="card-body"><div class="rule-section"><div class="rule-text">${data.preservation}</div></div></div>
+    </div>`;
+  document.getElementById('ai-content').innerHTML = html;
+}
+
+function renderCredits() {
+  const data = RULES.credits;
+
+  let credHTML = '<table><thead><tr><th>Credit</th><th>When it applies</th></tr></thead><tbody>';
+  for (const c of data.standard_credits) {
+    credHTML += `<tr><td style="font-weight:500">${c.credit}</td><td class="col-label">${c.usage}</td></tr>`;
+  }
+  credHTML += '</tbody></table>';
+
+  const html = `
+    <div class="card">
+      <div class="card-header"><div class="card-title">Standard Credit Types — Television</div><div class="card-sub">${data.note}</div></div>
+      <div class="card-body">${credHTML}</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">${data.teleplay_only_residuals.label} ${flagHTML(data.teleplay_only_residuals.flag, data.teleplay_only_residuals.flag_label)}</div></div>
+      <div class="card-body"><div class="rule-section"><div class="rule-text">${data.teleplay_only_residuals.detail}</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">${data.credit_parity_streaming.label} ${flagHTML(data.credit_parity_streaming.flag, data.credit_parity_streaming.flag_label)}</div></div>
+      <div class="card-body"><div class="rule-section"><div class="rule-text">${data.credit_parity_streaming.detail}</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">${data.electronic_copies.label} ${flagHTML(data.electronic_copies.flag, data.electronic_copies.flag_label)}</div></div>
+      <div class="card-body"><div class="rule-section"><div class="rule-text">${data.electronic_copies.detail}</div></div></div>
+    </div>`;
+  document.getElementById('credits-content').innerHTML = html;
+}
+
+function renderIfCome() {
+  const data = RULES.if_come_deals;
+  document.getElementById('ifcome-subtitle').textContent = data.definition;
+
+  let reqHTML = '<ul class="rule-list">';
+  for (const r of data.requirements) reqHTML += `<li>${r}</li>`;
+  reqHTML += '</ul>';
+
+  const html = `<div class="card">
+    <div class="card-header">
+      <div class="card-title">If/Come Pilot Deals ${flagHTML(data.flag, data.flag_label)}</div>
+      <div class="card-sub">Article ${data.article} · Effective: ${data.effective}</div>
+    </div>
+    <div class="card-body">
+      <div class="rule-section">
+        <div class="rule-label">Requirements</div>
+        ${reqHTML}
+      </div>
+      <div class="rule-section">
+        <div class="rule-label">Important note</div>
+        <div class="rule-text">${data.note}</div>
+      </div>
+    </div>
+  </div>`;
+  document.getElementById('ifcome-content').innerHTML = html;
+}
+
+// Navigation
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(`'${id}'`)) {
+      n.classList.add('active');
+    }
+  });
+  window.scrollTo(0, 0);
+}
+
+// Load data and render
+async function init() {
+  try {
+    RATES = EMBEDDED_RATES;
+    RULES = EMBEDDED_RULES;
+
+    const meta = RATES._meta;
+    document.getElementById('sidebar-term').textContent = `${meta.effective} – ${meta.expires}`;
+    document.title = `${meta.agreement} Reference`;
+
+    renderSVOD();
+    renderNPT();
+    renderCable();
+    renderOTNPT();
+    renderWeekly();
+    renderDevRoom();
+    renderStaffing();
+    renderProduction();
+    renderRewPol();
+    renderPgmFees();
+    renderResiduals();
+    renderHP();
+    renderAI();
+    renderCredits();
+    renderIfCome();
+
+  } catch(e) {
+    document.getElementById('main-content').innerHTML = `<div style="padding:2rem;color:var(--caution-text)">Error loading data: ${e.message}. Make sure the data/ folder is in the same directory as index.html.</div>`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>
